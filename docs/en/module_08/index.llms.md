@@ -73,9 +73,9 @@ To prepare, check out the following resources:
 
 #### Posit cheat sheets
 
-- [Apply functions with purrr :: Cheatsheet](https://rstudio.github.io/cheatsheets/purrr.pdf)
+- [Apply functions with purrr :: Cheatsheet](https://rstudio.github.io/cheatsheets/purrr.pdf)  
   Automation with `map()` and related functions.
-- [String manipulation with stringr :: Cheatsheet](https://rstudio.github.io/cheatsheets/strings.pdf)
+- [String manipulation with stringr :: Cheatsheet](https://rstudio.github.io/cheatsheets/strings.pdf)  
   Text cleaning and extraction after collection.
 
 Check After the readings, complete the [formative mini-test](mini_test.llms.md).
@@ -98,10 +98,10 @@ Pause after each important result and state what it shows.
 
 You will need to design a function `scrape_page(url)` which:
 
-- takes as input a URL from a Data Québec search page;
+- accepts a local HTML path or the URL of a compatible Données Québec page;
 - returns a `data.frame` with the columns `titre`, `producteur`, `categorie`.
 
-You will put this function in an `IDUL.R` file in the `STT-1100/aventure-8` template repository. The full instructions are available in the [Challenge 8](defi.llms.md) page.
+You will put this function in an `IDUL.R` file in your assigned individual repository. The full instructions are available in the [Challenge 8](defi.llms.md) page.
 
 4 Exercises Practise selectors, functions, loops and collection limits. [Exercises](exercices.llms.md) Open cardCollapse
 
@@ -133,7 +133,7 @@ Privacy Do not share personal, confidential or protected data.
 
 ### Datasets
 
-[Download the module workspace (.zip)](../../downloads/donnees/stt1100-module-08-en.zip)
+[Download the consolidation exercise folder (.zip)](../../downloads/donnees/stt1100-module-08-en.zip)
 
 [Web pages analyzed with rvest](../donnees.llms.md#dataset-card-web-pages-module-08) [Données Québec catalog](data/catalogue_donnees_quebec.llms.md) [Catalog with missing categories](data/catalogue_donnees_quebec_irregulier.llms.md) [SIT Québec events](data/evenements_sit_quebec.llms.md)
 

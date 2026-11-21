@@ -17,7 +17,7 @@ editor: visual
 
 Dans l'aventure 8, vous avez construit les pièces nécessaires pour extraire des métadonnées à partir d'une page de recherche du portail Données Québec. Le défi consiste maintenant à transformer ce travail en une fonction stable, testable et réutilisable.
 
-Vous devez remettre un fichier `IDUL.R` dans le dépôt GitHub créé à partir du template `STT-1100/aventure-8`.
+Le défi est individuel. Conservez le nom `IDUL.R` et travaillez dans le dépôt GitHub qui vous a été attribué.
 
 ## Contrat attendu
 
@@ -60,45 +60,32 @@ Une approche raisonnable consiste à créer une petite fonction auxiliaire qui r
 4. Repérez les éléments de métadonnées avec `.dqc-org-cat`.
 5. Construisez une fonction auxiliaire pour nettoyer les libellés.
 6. Regroupez le tout dans `scrape_page(url)`.
-7. Testez la fonction sur une page locale de test ou sur une page publique de Données Québec.
+7. Testez la fonction sur les deux pages HTML de `tests/`.
 8. Placez seulement le code final nécessaire dans `IDUL.R`.
 
 ## Tests locaux
 
-Le dépôt template contient un test local. Après avoir complété votre fonction, lancez :
+Depuis la racine de votre dépôt individuel, redémarrez R et exécutez cette commande dans la console de RStudio. Le script de test charge lui-même `IDUL.R`.
 
-1. Dans le panneau `Files` de RStudio, ouvrez le dossier `tests`.
-2. Cliquez sur `test_scrape_page.R` pour ouvrir le fichier.
-3. Cliquez sur le bouton `Source` au-dessus du fichier.
-4. Lisez le résultat dans la Console.
+```r
+source("tests/test_scrape_page.R")
+```
 
-Le test vérifie que :
-
-- le fichier `IDUL.R` peut être chargé sans erreur;
-- la fonction `scrape_page()` existe;
-- le résultat est un `data.frame`;
-- les colonnes sont exactement `titre`, `producteur`, `categorie`;
-- une petite page HTML de test retourne deux lignes complètes.
-
-La page HTML locale fournie par le template sert de mode secours si le portail change ou si une connexion réseau n'est pas disponible au moment du test. Votre fonction doit donc traiter une source HTML locale avec le même contrat de sortie qu'une page publique.
-
-Ces tests ne remplacent pas l'évaluation finale, mais ils permettent de détecter les erreurs les plus fréquentes avant la remise.
+Le premier fichier contient deux fiches complètes en français. Le second contient trois fiches, des libellés anglais et des champs absents. Le test vérifie les valeurs, l’ordre des colonnes et la position des valeurs manquantes. Le message `Tests locaux reussis.` confirme que la fonction traite les deux pages comme prévu.
 
 ## Éthique et charge serveur
 
-Pour le défi, votre fonction doit scraper une seule page à la fois. Si vous écrivez ensuite une boucle pour plusieurs pages, ajoutez une pause avec `Sys.sleep(1)` entre les requêtes.
-
-Ne contournez pas de mécanisme de protection. Ne lancez pas de collecte massive. Le fichier `robots.txt` donne un signal technique utile, mais il ne remplace pas les conditions d'utilisation, la prudence et le respect de la charge serveur.
+Utilisez les deux fichiers locaux pour la boucle. Consultez le [robots.txt en vigueur](https://www.donneesquebec.ca/robots.txt) et les conditions d’utilisation avant d’envisager une collecte réelle. Le 21 novembre 2026, le portail excluait les adresses de pagination du catalogue et demandait un délai de dix secondes. L’exécution locale suffit pour ce défi.
 
 ## Livrable
 
-Remettez le dépôt GitHub généré à partir du template `STT-1100/aventure-8`.
+Faites **Commit**, puis **Push** dans votre dépôt individuel du cours. Vérifiez votre dernière version sur GitHub.
 
 Le dépôt doit contenir :
 
 - le fichier `IDUL.R`;
 - la fonction `scrape_page(url)`;
-- le fichier de test fourni dans `tests/`;
+- le script de test et les deux pages HTML fournis dans `tests/`;
 - aucune donnée téléchargée inutilement.
 
 ## Critères d'évaluation

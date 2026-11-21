@@ -1572,7 +1572,7 @@ const initMatch = () => ({
   i: 0,
   lohisByNode: new Map()
 })
-/**
+/** 
  * keeps track of the start (lo) and end (hi) index of the match per node (leaf)
  * note: mutates the contents of `matchContext`
  */
@@ -1584,16 +1584,16 @@ const advanceMatch = (leaf, leafi, matchContext) => {
   matchContext.lohisByNode.set(leaf, { lo: curLoHi?.lo ?? leafi, hi: leafi })
 }
 /**
- * Finds all non-overlapping matches for a search string in the document.
+ * Finds all non-overlapping matches for a search string in the document. 
  * The search string may be split between multiple consecutive leaf nodes.
- *
+ * 
  * Whitespace in the search string must be present in the document to match, but
  * there may be addititional whitespace in the document that is ignored.
- *
+ * 
  * e.g. searching for `dogs rock` would match `dogs  \n <span> rock</span>`,
- * and would contribute the match
+ * and would contribute the match 
  * `{ i:9, els: new Map([[textNode, {lo:0, hi:8}],[spanNode,{lo:0,hi:5}]]) }`
- *
+ * 
  * @returns {Map<HTMLElement,{lo:number,hi:number}>[]}
  */
 function searchMatches(inSearch, el) {
@@ -1638,7 +1638,7 @@ function searchMatches(inSearch, el) {
   return matches
 }
 
-/**
+/** 
  * e.g. `markMatches(myTextNode, [[0,5],[12,15]])` would wrap the
  * character sequences in myTextNode from 0-5 and 12-15 in marks.
  * Its important to mark all sequences in a text node at once
@@ -1700,7 +1700,7 @@ function scrollToFirstVisibleMatch(mainEl) {
  *
  * arrayMapPush(m, 'dog', 'Max')
  * console.log(m) // Map { dog->['Max'] }
- *
+ * 
  * arrayMapPush(m, 'dog', 'Samba')
  * arrayMapPush(m, 'cat', 'Scruffle')
  * console.log(m) // Map { dog->['Max', 'Samba'], cat->['Scruffle'] }
@@ -1714,7 +1714,7 @@ const arrayMapPush = (map, key, item) => {
 // copy&paste any string from a quarto page and
 // this should find that string in the page and highlight it.
 // exception: text that starts outside/inside a tabset and ends
-// inside/outside that tabset.
+// inside/outside that tabset. 
 function highlight(searchStr, el) {
   const matches = searchMatches(searchStr, el);
 
@@ -6271,143 +6271,143 @@ display: block !important;
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../index.html">
+    <a class="nav-link" href="../index.html"> 
 <span class="menu-text">Accueil</span></a>
-  </li>
+  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-démarrage" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Démarrage</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-démarrage">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-démarrage">    
         <li>
     <a class="dropdown-item" href="../demarrage.html">
  <span class="dropdown-text">Vue d’ensemble</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../installation.html">
  <span class="dropdown-text">Installation technique</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../autre_materiel/connexion-ssh-github-rstudio.html">
  <span class="dropdown-text">Connexion GitHub et RStudio</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../calendrier.html">
  <span class="dropdown-text">Calendrier</span></a>
-  </li>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-modules" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Modules</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-modules">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-modules">    
         <li>
     <a class="dropdown-item" href="../modules.html">
  <span class="dropdown-text">Vue d’ensemble</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_01/index.html">
  <span class="dropdown-text">Module 01 - Plongée en science des données</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_02/index.html">
  <span class="dropdown-text">Module 02 - GitHub et visualisation de données</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_03/index.html">
  <span class="dropdown-text">Module 03 - Les catégories sous toutes leurs formes</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_04/index.html">
  <span class="dropdown-text">Module 04 - Facteurs et nettoyage de données</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_05/index.html">
  <span class="dropdown-text">Module 05 - Explorer et comprendre les relations entre les variables</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_06/index.html">
  <span class="dropdown-text">Module 06 - Collaboration et reproductibilité dans GitHub</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_07/index.html">
  <span class="dropdown-text">Module 07 - Visualisation, éthique et sécurisation des données</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_08/index.html">
  <span class="dropdown-text">Module 08 - Automatisation et exploration du web</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_09/index.html">
  <span class="dropdown-text">Module 09 - Prédiction et biais</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_10/index.html">
  <span class="dropdown-text">Module 10 - Au-delà des données : texte et tableau de bord</span></a>
-  </li>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-valuations" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Évaluations</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-valuations">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-valuations">    
         <li>
     <a class="dropdown-item" href="../evaluations.html">
  <span class="dropdown-text">Vue d’ensemble</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../examen.html">
  <span class="dropdown-text">Examen</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../defis.html">
  <span class="dropdown-text">Défis</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../affiche_litteratie_donnees.html">
  <span class="dropdown-text">Affiche de littératie des données</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../projet_session/index.html">
  <span class="dropdown-text">Projet de session</span></a>
-  </li>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ressources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Ressources</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-ressources">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ressources">    
         <li>
     <a class="dropdown-item" href="../ressources.html">
  <span class="dropdown-text">Vue d’ensemble</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../livres.html">
  <span class="dropdown-text">Livres et lectures</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../packages.html">
  <span class="dropdown-text">Packages R</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../donnees.html">
  <span class="dropdown-text">Bases de données</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../supports_classe.html">
  <span class="dropdown-text">Supports de classe</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../ia.html">
  <span class="dropdown-text">IA et aide</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../boite_outils.html">
  <span class="dropdown-text">Boîte à outils</span></a>
-  </li>
+  </li>  
     </ul>
   </li>
 </ul>
@@ -6424,12 +6424,13 @@ display: block !important;
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Plan</h2>
-
+   
   <ul>
   <li><a href="#mise-en-situation" id="toc-mise-en-situation" class="nav-link active" data-scroll-target="#mise-en-situation">Mise en situation</a>
   <ul class="collapse">
   <li><a href="#objectifs-de-laventure" id="toc-objectifs-de-laventure" class="nav-link" data-scroll-target="#objectifs-de-laventure">Objectifs de l’aventure</a></li>
   </ul></li>
+  <li><a href="#ouvrir-son-dépôt-individuel" id="toc-ouvrir-son-dépôt-individuel" class="nav-link" data-scroll-target="#ouvrir-son-dépôt-individuel">Ouvrir son dépôt individuel</a></li>
   <li><a href="#avant-de-scraper-vérifier-le-contexte" id="toc-avant-de-scraper-vérifier-le-contexte" class="nav-link" data-scroll-target="#avant-de-scraper-vérifier-le-contexte">Avant de scraper : vérifier le contexte</a></li>
   <li><a href="#comprendre-le-web-scraping-avec-rvest" id="toc-comprendre-le-web-scraping-avec-rvest" class="nav-link" data-scroll-target="#comprendre-le-web-scraping-avec-rvest">Comprendre le web scraping avec <code>rvest</code></a></li>
   <li><a href="#création-guidée-de-la-fonction-scrape_page" id="toc-création-guidée-de-la-fonction-scrape_page" class="nav-link" data-scroll-target="#création-guidée-de-la-fonction-scrape_page">Création guidée de la fonction <code>scrape_page()</code></a></li>
@@ -6437,7 +6438,6 @@ display: block !important;
   <li><a href="#exploration-guidée-par-marie-pier" id="toc-exploration-guidée-par-marie-pier" class="nav-link" data-scroll-target="#exploration-guidée-par-marie-pier">Exploration guidée par Marie-Pier</a></li>
   <li><a href="#réflexion-éthique" id="toc-réflexion-éthique" class="nav-link" data-scroll-target="#réflexion-éthique">Réflexion éthique</a></li>
   <li><a href="#défi-à-remettre" id="toc-défi-à-remettre" class="nav-link" data-scroll-target="#défi-à-remettre">Défi à remettre</a></li>
-  <li><a href="#conclusion-de-laventure" id="toc-conclusion-de-laventure" class="nav-link" data-scroll-target="#conclusion-de-laventure">Conclusion de l’aventure</a></li>
   </ul>
 </nav>
     </div>
@@ -6454,11 +6454,11 @@ display: block !important;
 
 <div class="quarto-title-meta">
 
-
-
-
+    
+  
+    
   </div>
-
+  
 
 
 </header>
@@ -6501,7 +6501,7 @@ Carte de visite
 <p><span class="adventure-brief-label">Mission</span> <span class="adventure-brief-value">Créer un outil de scraping robuste, testable et respectueux</span></p>
 </div>
 <div class="adventure-brief-item">
-<p><span class="adventure-brief-label">Données</span> <span class="adventure-brief-value">Page Données Québec ou petite page HTML locale de test</span></p>
+<p><span class="adventure-brief-label">Données</span> <span class="adventure-brief-value">Deux pages HTML pédagogiques du dépôt individuel</span></p>
 </div>
 <div class="adventure-brief-item">
 <p><span class="adventure-brief-label">Livrable</span> <span class="adventure-brief-value"><code>IDUL.R</code> avec <code>scrape_page()</code></span></p>
@@ -6515,7 +6515,7 @@ Carte de visite
 <li>Comprendre les bases du web scraping avec <code>rvest</code>.</li>
 <li>Créer une fonction pour extraire des métadonnées depuis une page web.</li>
 <li>Automatiser l’extraction sur plusieurs pages.</li>
-<li>Explorer les tendances dans les données ouvertes du Québec.</li>
+<li>Résumer les producteurs et les catégories de cinq fiches pédagogiques.</li>
 <li>Évaluer les limites éthiques et techniques d’une collecte automatisée.</li>
 </ul>
 <!-- week-new:start -->
@@ -6532,7 +6532,7 @@ Carte de visite
 <ul>
 <li>Vous lisez la structure d’une page web comme une source de données.</li>
 <li>Vous transformez une extraction manuelle en fonction réutilisable.</li>
-<li>Vous testez votre fonction sur une page locale pour rester indépendant·e des changements du portail.</li>
+<li>Vous testez votre fonction sur deux pages locales pour rester indépendant·e des changements du portail.</li>
 <li>Vous reliez le code à des limites éthiques : <code>robots.txt</code>, conditions d’utilisation et charge serveur.</li>
 </ul>
 </div>
@@ -6540,370 +6540,117 @@ Carte de visite
 <!-- week-new:end -->
 </section>
 </section>
+<section id="ouvrir-son-dépôt-individuel" class="level2">
+<h2 class="anchored" data-anchor-id="ouvrir-son-dépôt-individuel">Ouvrir son dépôt individuel</h2>
+<p>Ouvrez dans RStudio la copie du dépôt qui vous a été attribuée. Dans le panneau <strong>Files</strong>, vous devez voir <code>IDUL.R</code> et le dossier <code>tests/</code> au même niveau. Conservez le nom <code>IDUL.R</code>. Si nécessaire, installez <code>rvest</code>, <code>purrr</code> et <code>dplyr</code> depuis le panneau <strong>Packages</strong>.</p>
+<p>Marie-Pier vous confie deux petites pages HTML pédagogiques qui reproduisent la structure d’un catalogue. La première contient deux fiches complètes. Sur la seconde, des métadonnées sont en anglais et certains champs sont absents. Le ZIP des exercices de consolidation sert à une activité distincte.</p>
+</section>
 <section id="avant-de-scraper-vérifier-le-contexte" class="level2">
 <h2 class="anchored" data-anchor-id="avant-de-scraper-vérifier-le-contexte">Avant de scraper : vérifier le contexte</h2>
-<div class="callout callout-style-default callout-important callout-titled" title="Question de Marie-Pier">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Question de Marie-Pier
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><em>Que peut-on extraire de ce portail? Le scraping est-il raisonnable ici?</em></p>
-</div>
-</div>
-<p>Un premier réflexe consiste à consulter le fichier <code>robots.txt</code>. Ce fichier indique les chemins qu’un site demande aux robots d’éviter. Il ne remplace pas les conditions d’utilisation, le jugement éthique, ni le respect de la charge serveur, mais il donne un signal utile avant d’automatiser une collecte.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>robots <span class="ot">&lt;-</span> <span class="fu">safe_read_lines</span>(</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;https://www.donneesquebec.ca/robots.txt&quot;</span>,</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">fallback =</span> <span class="fu">c</span>(</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;User-agent: *&quot;</span>,</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Disallow: /api/&quot;</span>,</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Disallow: /dataset/rate/&quot;</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Contenu du fichier robots.txt :</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Contenu du fichier robots.txt :</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">writeLines</span>(robots)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>User-agent: *
-Disallow: /api/
-Disallow: /dataset/rate/</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>disinstructions <span class="ot">&lt;-</span> robots[<span class="fu">grepl</span>(<span class="st">&quot;^Disallow&quot;</span>, robots)]</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Chemins interdits aux robots :</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-Chemins interdits aux robots :</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">writeLines</span>(disinstructions)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Disallow: /api/
-Disallow: /dataset/rate/</code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Avertissement
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Un <code>robots.txt</code> qui n’interdit pas explicitement une page ne signifie pas que tout est automatiquement acceptable. Pour ce module, nous limiterons la collecte à quelques pages de résultats publiques, avec une pause entre les requêtes et sans contourner de mécanisme de protection.</p>
-</div>
-</div>
+<p>Ouvrez le <a href="https://www.donneesquebec.ca/robots.txt">fichier robots.txt de Données Québec</a> dans votre navigateur. Lors de la vérification du 21 novembre 2026, il affichait <code>Crawl-Delay: 10</code> et <code>Disallow: /recherche/dataset/*?</code>. Cette deuxième règle couvre les liens de pagination du catalogue, par exemple <code>/recherche/dataset/?page=2</code>.</p>
+<p><strong>Marie-Pier vous demande</strong> si espacer les requêtes de dix secondes suffirait pour parcourir ces pages. Repérez la ligne qui motive votre réponse. Pour la séance, vous allez faire tourner votre boucle sur les deux fichiers du dépôt. Si le portail est indisponible, utilisez les deux directives datées ci-dessus pour la discussion.</p>
 </section>
 <section id="comprendre-le-web-scraping-avec-rvest" class="level2">
 <h2 class="anchored" data-anchor-id="comprendre-le-web-scraping-avec-rvest">Comprendre le web scraping avec <code>rvest</code></h2>
-<p>Dans cette section, vous découvrez les fonctions essentielles du package <code>rvest</code>. L’objectif est d’extraire du contenu HTML structuré depuis une page de recherche.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">&quot;https://www.donneesquebec.ca/recherche/?sort=metadata_modified+desc&amp;page=1&quot;</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>page <span class="ot">&lt;-</span> <span class="fu">safe_read_html</span>(url)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>page</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>{html_document}
-&lt;html&gt;
-[1] &lt;body&gt;\n&lt;div class=&quot;dataset-content&quot;&gt;\n&lt;h3 class=&quot;dataset-heading short&quot;&gt; ...</code></pre>
-</div>
-</div>
-<p>Dans le rendu du cours, <code>safe_read_html()</code> utilise une copie locale stable qui reproduit la structure de résultats de Données Québec. Dans votre propre travail, vous pourrez tester la même fonction avec l’URL publique si le site est disponible.</p>
-<div class="callout callout-style-default callout-important callout-titled" title="Question de Marie-Pier">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Question de Marie-Pier
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><em>Peux-tu me montrer à quoi ressemble la structure de cette page? Est-ce que tu peux repérer un élément intéressant?</em></p>
-</div>
-</div>
-<p>On peut maintenant cibler les éléments HTML avec <code>html_elements()</code> :</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>blocs <span class="ot">&lt;-</span> <span class="fu">html_elements</span>(page, <span class="st">&quot;.dataset-content&quot;</span>)</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(blocs)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 20</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>blocs[[<span class="dv">1</span>]]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>{html_node}
-&lt;div class=&quot;dataset-content&quot;&gt;
-[1] &lt;h3 class=&quot;dataset-heading short&quot;&gt;&lt;a&gt;Avertissement routier&lt;/a&gt;&lt;/h3&gt;\n
-[2] &lt;div class=&quot;dqc_donne_spat&quot;&gt;&lt;img src=&quot;/recherche/images/2_icone_g.png&quot; al ...
-[3] &lt;div class=&quot;dqc-org-cat&quot;&gt;Organisation : Ministère des Transports et de la ...
-[4] &lt;div class=&quot;dqc-org-cat&quot;&gt;Catégories : Infrastructures; Transport&lt;/div&gt;\n
-[5] &lt;div class=&quot;dqc-notes&quot;&gt; Localisation des avertissements tels que les ferm ...</code></pre>
-</div>
-</div>
-<p>Pour extraire le texte d’un élément HTML :</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">html_text2</span>(blocs[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] &quot;Avertissement routier\nOrganisation : Ministère des Transports et de la Mobilité durable\nCatégories : Infrastructures; Transport\nLocalisation des avertissements tels que les fermetures de route et de pont ou d&#39;incident empêchant le libre passage sur un segment routier ou sur une structure.&quot;</code></pre>
-</div>
-</div>
-<p>Maintenant, testons l’extraction du titre :</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">html_elements</span>(blocs[[<span class="dv">1</span>]], <span class="st">&quot;.dataset-heading a&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">html_text2</span>()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] &quot;Avertissement routier&quot;</code></pre>
-</div>
-</div>
-<p>Et pour le producteur? Il faut repérer une sous-structure contenant l’information :</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>infos <span class="ot">&lt;-</span> <span class="fu">html_elements</span>(blocs[[<span class="dv">1</span>]], <span class="st">&quot;.dqc-org-cat&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">html_text2</span>()</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>infos</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] &quot;Organisation : Ministère des Transports et de la Mobilité durable&quot;
-[2] &quot;Catégories : Infrastructures; Transport&quot;                          </code></pre>
-</div>
-</div>
-<p>On peut filtrer le bon élément avec <code>grepl()</code> puis nettoyer la chaîne avec <code>sub()</code> :</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>producteur <span class="ot">&lt;-</span> <span class="fu">extraire_valeur</span>(</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  infos,</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;^(Organisation|Organisme|Producteur|Producer|Organization)</span><span class="sc">\\</span><span class="st">s*:?</span><span class="sc">\\</span><span class="st">s*&quot;</span></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>producteur</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] &quot;Ministère des Transports et de la Mobilité durable&quot;</code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Astuce
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Pourquoi utiliser <code>map_chr()</code>?</p>
-<p><code>map_chr()</code> appartient au package <code>purrr</code>, qui fait partie du <code>tidyverse</code>. Cette fonction applique une fonction à chaque élément d’une liste et retourne un vecteur de caractères. C’est exactement ce qu’il faut lorsqu’on veut une valeur texte par bloc HTML.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>producteurs <span class="ot">&lt;-</span> <span class="fu">map_chr</span>(blocs, <span class="cf">function</span>(bloc) {</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  infos <span class="ot">&lt;-</span> <span class="fu">html_elements</span>(bloc, <span class="st">&quot;.dqc-org-cat&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html_text2</span>()</span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">extraire_valeur</span>(</span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    infos,</span>
-<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;^(Organisation|Organisme|Producteur|Producer|Organization)</span><span class="sc">\\</span><span class="st">s*:?</span><span class="sc">\\</span><span class="st">s*&quot;</span></span>
-<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Astuce
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>À vous de jouer : à partir de ce même bloc HTML, trouvez comment extraire les catégories associées à chaque jeu de données. Attention, le libellé observé peut être <code>Catégorie</code>, <code>Catégories</code>, <code>Category</code> ou <code>Categories</code>.</p>
-</div>
-</div>
+<p>Dans la <strong>Console</strong> de RStudio, ouvrez la première page et comptez les blocs de résultats.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>page <span class="ot">&lt;-</span> rvest<span class="sc">::</span><span class="fu">read_html</span>(<span class="st">&quot;tests/fixture_donnees_quebec.html&quot;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>blocs <span class="ot">&lt;-</span> rvest<span class="sc">::</span><span class="fu">html_elements</span>(page, <span class="st">&quot;.dataset-content&quot;</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(blocs)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Vous devriez obtenir <strong>2</strong>. Examinez la première fiche et repérez son titre, puis les deux lignes qui identifient son producteur et sa catégorie.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>rvest<span class="sc">::</span><span class="fu">html_element</span>(blocs[[<span class="dv">1</span>]], <span class="st">&quot;.dataset-heading a&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  rvest<span class="sc">::</span><span class="fu">html_text2</span>()</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>infos <span class="ot">&lt;-</span> rvest<span class="sc">::</span><span class="fu">html_elements</span>(blocs[[<span class="dv">1</span>]], <span class="st">&quot;.dqc-org-cat&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  rvest<span class="sc">::</span><span class="fu">html_text2</span>()</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>infos</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>html_elements()</code> récupère toutes les correspondances. <code>html_element()</code> garde une position par fiche, y compris lorsqu’un titre est absent. Cette distinction évite d’associer un titre au mauvais producteur.</p>
 </section>
 <section id="création-guidée-de-la-fonction-scrape_page" class="level2">
 <h2 class="anchored" data-anchor-id="création-guidée-de-la-fonction-scrape_page">Création guidée de la fonction <code>scrape_page()</code></h2>
-<p>Marie-Pier souhaite que vous créiez une fonction réutilisable nommée <code>scrape_page()</code>. Elle prend en argument une URL et retourne un <code>data.frame</code> avec exactement les colonnes suivantes :</p>
-<ul>
-<li><code>titre</code>;</li>
-<li><code>producteur</code>;</li>
-<li><code>categorie</code>.</li>
-</ul>
-<p>Ces noms de colonnes seront utilisés dans les tests automatiques.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Le dépôt template contient une petite page HTML locale pour tester la fonction même si le portail change ou si le réseau est indisponible. Votre fonction doit donc fonctionner avec une page publique et avec cette source locale, sans changer le contrat de sortie.</p>
-</div>
-</div>
-<p>Voici un squelette à compléter :</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>scrape_page <span class="ot">&lt;-</span> <span class="cf">function</span>(url) {</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  page <span class="ot">&lt;-</span> rvest<span class="sc">::</span><span class="fu">read_html</span>(url)</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  blocs <span class="ot">&lt;-</span> rvest<span class="sc">::</span><span class="fu">html_elements</span>(page, <span class="st">&quot;.dataset-content&quot;</span>)</span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  titres <span class="ot">&lt;-</span> rvest<span class="sc">::</span><span class="fu">html_elements</span>(blocs, <span class="st">&quot;.dataset-heading a&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    rvest<span class="sc">::</span><span class="fu">html_text2</span>()</span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>  producteurs <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map_chr</span>(blocs, <span class="cf">function</span>(bloc) {</span>
-<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>    infos <span class="ot">&lt;-</span> rvest<span class="sc">::</span><span class="fu">html_elements</span>(bloc, <span class="st">&quot;.dqc-org-cat&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>      rvest<span class="sc">::</span><span class="fu">html_text2</span>()</span>
-<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Extraire l&#39;organisation ou le producteur.</span></span>
-<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>  })</span>
-<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>  categories <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map_chr</span>(blocs, <span class="cf">function</span>(bloc) {</span>
-<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a>    infos <span class="ot">&lt;-</span> rvest<span class="sc">::</span><span class="fu">html_elements</span>(bloc, <span class="st">&quot;.dqc-org-cat&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a>      rvest<span class="sc">::</span><span class="fu">html_text2</span>()</span>
-<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Extraire la catégorie ou les catégories.</span></span>
-<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a>  })</span>
-<span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
-<span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">titre =</span> titres,</span>
-<span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">producteur =</span> producteurs,</span>
-<span id="cb24-26"><a href="#cb24-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">categorie =</span> categories,</span>
-<span id="cb24-27"><a href="#cb24-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
-<span id="cb24-28"><a href="#cb24-28" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb24-29"><a href="#cb24-29" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Testez votre fonction avec la page 3. Elle devrait retourner 20 lignes et exactement les colonnes <code>titre</code>, <code>producteur</code>, <code>categorie</code>.</p>
-</div>
-</div>
+<p>Ouvrez maintenant <strong><code>IDUL.R</code></strong>. Placez d’abord cette fonction auxiliaire dans le fichier. Elle choisit la première ligne dont le préfixe correspond au motif, enlève ce préfixe et renvoie <code>NA_character_</code> si la valeur manque.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>extraire_valeur <span class="ot">&lt;-</span> <span class="cf">function</span>(textes, motif) {</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  lignes <span class="ot">&lt;-</span> <span class="fu">grep</span>(motif, textes, <span class="at">value =</span> <span class="cn">TRUE</span>, <span class="at">ignore.case =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">length</span>(lignes) <span class="sc">==</span> <span class="dv">0</span>) <span class="fu">return</span>(<span class="cn">NA_character_</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  valeur <span class="ot">&lt;-</span> <span class="fu">trimws</span>(<span class="fu">sub</span>(motif, <span class="st">&quot;&quot;</span>, lignes[<span class="dv">1</span>], <span class="at">ignore.case =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">nzchar</span>(valeur)) <span class="fu">return</span>(<span class="cn">NA_character_</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  valeur</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Pour l’essayer, enregistrez <code>IDUL.R</code>, cliquez sur <strong>Source</strong>, puis exécutez ceci dans la console. La première commande doit retourner <code>Ministere de l&#39;Environnement</code>, tel qu’il est écrit dans le fichier. La seconde doit retourner <code>NA</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">extraire_valeur</span>(infos, <span class="st">&quot;^Organisation[[:space:]]*:[[:space:]]*&quot;</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">extraire_valeur</span>(<span class="fu">character</span>(), <span class="st">&quot;^Organisation[[:space:]]*:[[:space:]]*&quot;</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Dans le squelette, <code>lapply()</code> prépare une liste de textes par fiche. Puis <code>map_chr()</code> appelle votre fonction auxiliaire sur chaque élément de cette liste et conserve une valeur de type caractère par fiche. Même quand le champ manque, la fiche garde donc sa place dans le tableau.</p>
+<p>Remplacez ensuite la fonction <code>scrape_page()</code> de départ par le squelette ci-dessous, dans le même fichier. <strong>À vous de compléter l’extraction des catégories.</strong> Repérez les quatre libellés à gérer dans le <a href="../module_08/defi.html">contrat du défi</a>. Conservez le contenu d’une catégorie multiple dans une seule cellule.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>scrape_page <span class="ot">&lt;-</span> <span class="cf">function</span>(url) {</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  page <span class="ot">&lt;-</span> rvest<span class="sc">::</span><span class="fu">read_html</span>(url)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  blocs <span class="ot">&lt;-</span> rvest<span class="sc">::</span><span class="fu">html_elements</span>(page, <span class="st">&quot;.dataset-content&quot;</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  titres <span class="ot">&lt;-</span> rvest<span class="sc">::</span><span class="fu">html_element</span>(blocs, <span class="st">&quot;.dataset-heading a&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    rvest<span class="sc">::</span><span class="fu">html_text2</span>()</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  titres[titres <span class="sc">%in%</span> <span class="st">&quot;&quot;</span>] <span class="ot">&lt;-</span> <span class="cn">NA_character_</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  infos <span class="ot">&lt;-</span> <span class="fu">lapply</span>(blocs, <span class="cf">function</span>(bloc) {</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    rvest<span class="sc">::</span><span class="fu">html_elements</span>(bloc, <span class="st">&quot;.dqc-org-cat&quot;</span>) <span class="sc">|&gt;</span> rvest<span class="sc">::</span><span class="fu">html_text2</span>()</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  motif <span class="ot">&lt;-</span> <span class="st">&quot;^(Organisation|Organisme|Producteur|Producer|Organization)[[:space:]]*:[[:space:]]*&quot;</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  producteurs <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map_chr</span>(infos, extraire_valeur, <span class="at">motif =</span> motif)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  categories <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map_chr</span>(infos, <span class="cf">function</span>(textes) {</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="co"># À compléter : adapter le motif et appeler extraire_valeur().</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="cn">NA_character_</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">titre =</span> titres, <span class="at">producteur =</span> producteurs, <span class="at">categorie =</span> categories)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Enregistrez le fichier. Redémarrez R depuis le menu <strong>Session</strong>, en restant à la racine du projet. Exécutez les deux lignes suivantes dans la <strong>Console</strong>. Le test vérifie d’abord les deux fiches complètes, puis les trois fiches de la seconde page. Tant que l’extraction des catégories reste à compléter, il doit signaler un échec.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;IDUL.R&quot;</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;tests/test_scrape_page.R&quot;</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Le message <code>Tests locaux reussis.</code> confirme les deux vérifications. La commande <code>source(&quot;IDUL.R&quot;)</code> charge aussi votre fonction dans la nouvelle session pour la suite de l’aventure.</p>
 </section>
 <section id="répétition-manuelle-puis-boucle-for" class="level2">
 <h2 class="anchored" data-anchor-id="répétition-manuelle-puis-boucle-for">Répétition manuelle, puis boucle <code>for</code></h2>
-<p>Testez maintenant l’extraction des cinq premières pages en appelant plusieurs fois votre fonction :</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">scrape_page</span>(<span class="st">&quot;https://www.donneesquebec.ca/recherche/?sort=metadata_modified+desc&amp;page=1&quot;</span>)</span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">scrape_page</span>(<span class="st">&quot;https://www.donneesquebec.ca/recherche/?sort=metadata_modified+desc&amp;page=2&quot;</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Astuce
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Marie-Pier : <em>Est-ce que tu as remarqué ce qui change dans l’URL à chaque fois? Peux-tu généraliser ce comportement?</em></p>
-</div>
-</div>
-<p>Rappel du module 1 : une boucle permet d’automatiser un comportement répétitif.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>resultats <span class="ot">&lt;-</span> <span class="fu">data.frame</span>()</span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>) {</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">&lt;-</span> <span class="fu">paste0</span>(</span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;https://www.donneesquebec.ca/recherche/?sort=metadata_modified+desc&amp;page=&quot;</span>,</span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    i</span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;Page&quot;</span>, i, <span class="st">&quot;en cours...</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
-<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>  page_data <span class="ot">&lt;-</span> <span class="fu">scrape_page</span>(url)</span>
-<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>  resultats <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(resultats, page_data)</span>
-<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">Sys.sleep</span>(<span class="dv">1</span>)</span>
-<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<p>Marie-Pier vous remet maintenant les deux fichiers à traiter ensemble. Commencez par les comparer. Vous devez obtenir successivement <strong>2</strong> et <strong>3</strong> lignes.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fichiers <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;tests/fixture_donnees_quebec.html&quot;</span>, <span class="st">&quot;tests/catalogue_page_2.html&quot;</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(<span class="fu">scrape_page</span>(fichiers[<span class="dv">1</span>]))</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(<span class="fu">scrape_page</span>(fichiers[<span class="dv">2</span>]))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Dans une boucle, seul le chemin du fichier change. Ajoutez sa provenance à chaque ligne pour pouvoir vérifier ce qui a été lu.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>resultats <span class="ot">&lt;-</span> <span class="fu">data.frame</span>()</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (fichier <span class="cf">in</span> fichiers) {</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  extrait <span class="ot">&lt;-</span> <span class="fu">scrape_page</span>(fichier)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  extrait<span class="sc">$</span>source <span class="ot">&lt;-</span> <span class="fu">basename</span>(fichier)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  resultats <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(resultats, extrait)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Vérifiez que vous obtenez cinq lignes et que les deux fichiers contribuent au résultat.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(resultats<span class="sc">$</span>source)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(resultats)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="exploration-guidée-par-marie-pier" class="level2">
 <h2 class="anchored" data-anchor-id="exploration-guidée-par-marie-pier">Exploration guidée par Marie-Pier</h2>
-<p>Utilisez le tableau <code>resultats</code> pour répondre aux questions de votre cliente. Elle attend des résultats précis et prudents.</p>
-<div class="callout callout-style-default callout-important callout-titled" title="Questions de Marie-Pier">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Questions de Marie-Pier
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<ol type="1">
-<li>Quelles sont les catégories de jeux de données les plus fréquentes?</li>
-<li>Quels organismes publient le plus?</li>
-<li>Observe-t-on une diversité de domaines ou une concentration sur quelques thèmes?</li>
-</ol>
-</div>
-</div>
+<p><strong>Quels producteurs sont représentés dans ce petit catalogue ?</strong> Comptez les fiches par producteur en conservant la ligne des valeurs manquantes. Vérifiez le résultat en revenant aux trois fiches du second fichier.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>dplyr<span class="sc">::</span><span class="fu">count</span>(resultats, producteur, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Quelles catégories reviennent le plus souvent ?</strong> Une fiche peut porter deux catégories séparées par un point-virgule. Décidez si vous comptez les combinaisons de catégories ou les mentions de chaque catégorie. Expliquez à Marie-Pier ce qu’une unité représente dans votre tableau et combien de fiches sont sans catégorie. Formulez une conclusion qui se limite aux cinq fiches pédagogiques.</p>
 </section>
 <section id="réflexion-éthique" class="level2">
 <h2 class="anchored" data-anchor-id="réflexion-éthique">Réflexion éthique</h2>
-<div class="callout callout-style-default callout-note callout-titled" title="Pour votre rapport de travail">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Pour votre rapport de travail
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Rendez compte brièvement :</p>
-<ul>
-<li>ce que le fichier <code>robots.txt</code> indique;</li>
-<li>les limites de cette vérification;</li>
-<li>les comportements adoptés pour rester respectueux, par exemple limiter le nombre de pages, ajouter une pause et ne pas contourner de protection;</li>
-<li>la situation de deux autres sites web, par exemple <code>bonjourquebec.com</code> ou <code>ulaval.ca</code>, en vous appuyant sur <code>robots.txt</code> ou les conditions d’utilisation.</li>
-</ul>
-</div>
-</div>
+<p>Dans vos notes de séance, formulez une recommandation à Marie-Pier. Appuyez-vous sur une directive effectivement lue, expliquez ce qu’il faudrait vérifier dans les conditions d’utilisation avant une collecte réelle et indiquez pourquoi les fichiers locaux conviennent à cette démonstration. Pour prolonger la discussion, comparez les indications de deux autres sites, par exemple <code>bonjourquebec.com</code> et <code>ulaval.ca</code>.</p>
 </section>
 <section id="défi-à-remettre" class="level2">
 <h2 class="anchored" data-anchor-id="défi-à-remettre">Défi à remettre</h2>
-<p>Le défi associé à cette aventure est décrit dans la page <a href="../module_08/defi.html">Défi 8 - Fonction de scraping</a>.</p>
-<p>Vous devrez remettre un fichier <code>IDUL.R</code> contenant votre fonction <code>scrape_page()</code>. Le dépôt de départ est le template GitHub <code>STT-1100/aventure-8</code>.</p>
+<p>Le <a href="../module_08/defi.html">défi 8</a> est <strong>individuel</strong>. L’exploration et la discussion servent au travail en classe. Pour la remise, conservez <code>IDUL.R</code> à la racine et les fichiers fournis dans <code>tests/</code>. Faites <strong>Commit</strong>, puis <strong>Push</strong>, et vérifiez sur GitHub que votre dernière version de <code>IDUL.R</code> apparaît dans votre dépôt.</p>
 <!-- completed-work:start -->
 <div class="completed-work">
 <p class="completed-work-title">
 Travail réalisé
 </p>
-<p>
-À la fin de l’aventure, vérifiez que votre travail comprend les éléments suivants. Il ne s’agit pas d’un portfolio séparé.
-</p>
 <ul>
 <li>
-le contrat de sortie de <code>scrape_page()</code>;
+Une fonction qui lit une page et conserve les champs manquants.
 </li>
 <li>
-un test réussi sur une page HTML locale;
+Un test réussi dans une session R neuve.
 </li>
 <li>
-une note d’éthique sur <code>robots.txt</code>, la charge serveur et les conditions d’utilisation;
-</li>
-<li>
-une courte exploration des résultats, si une page publique est disponible.
+Une boucle sur deux fichiers et une réponse à Marie-Pier fondée sur les cinq fiches.
 </li>
 </ul>
 </div>
 <!-- completed-work:end -->
-</section>
-<section id="conclusion-de-laventure" class="level2">
-<h2 class="anchored" data-anchor-id="conclusion-de-laventure">Conclusion de l’aventure</h2>
-<p>Vous avez conçu un outil de scraping fonctionnel et automatisable, utilisé une boucle <code>for</code>, extrait des métadonnées structurées et approfondi votre compréhension de l’éthique du scraping.</p>
 
 
 </section>
@@ -7245,7 +6992,7 @@ display: none !important;
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -7265,11 +7012,11 @@ display: none !important;
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copié");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -7346,7 +7093,7 @@ display: none !important;
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -7421,7 +7168,7 @@ display: none !important;
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -7449,7 +7196,7 @@ display: none !important;
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -7473,7 +7220,7 @@ display: none !important;
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -7513,7 +7260,7 @@ display: none !important;
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it
+              // cook up a div (if necessary) and position it 
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");

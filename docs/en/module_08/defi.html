@@ -1572,7 +1572,7 @@ const initMatch = () => ({
   i: 0,
   lohisByNode: new Map()
 })
-/**
+/** 
  * keeps track of the start (lo) and end (hi) index of the match per node (leaf)
  * note: mutates the contents of `matchContext`
  */
@@ -1584,16 +1584,16 @@ const advanceMatch = (leaf, leafi, matchContext) => {
   matchContext.lohisByNode.set(leaf, { lo: curLoHi?.lo ?? leafi, hi: leafi })
 }
 /**
- * Finds all non-overlapping matches for a search string in the document.
+ * Finds all non-overlapping matches for a search string in the document. 
  * The search string may be split between multiple consecutive leaf nodes.
- *
+ * 
  * Whitespace in the search string must be present in the document to match, but
  * there may be addititional whitespace in the document that is ignored.
- *
+ * 
  * e.g. searching for `dogs rock` would match `dogs  \n <span> rock</span>`,
- * and would contribute the match
+ * and would contribute the match 
  * `{ i:9, els: new Map([[textNode, {lo:0, hi:8}],[spanNode,{lo:0,hi:5}]]) }`
- *
+ * 
  * @returns {Map<HTMLElement,{lo:number,hi:number}>[]}
  */
 function searchMatches(inSearch, el) {
@@ -1638,7 +1638,7 @@ function searchMatches(inSearch, el) {
   return matches
 }
 
-/**
+/** 
  * e.g. `markMatches(myTextNode, [[0,5],[12,15]])` would wrap the
  * character sequences in myTextNode from 0-5 and 12-15 in marks.
  * Its important to mark all sequences in a text node at once
@@ -1700,7 +1700,7 @@ function scrollToFirstVisibleMatch(mainEl) {
  *
  * arrayMapPush(m, 'dog', 'Max')
  * console.log(m) // Map { dog->['Max'] }
- *
+ * 
  * arrayMapPush(m, 'dog', 'Samba')
  * arrayMapPush(m, 'cat', 'Scruffle')
  * console.log(m) // Map { dog->['Max', 'Samba'], cat->['Scruffle'] }
@@ -1714,7 +1714,7 @@ const arrayMapPush = (map, key, item) => {
 // copy&paste any string from a quarto page and
 // this should find that string in the page and highlight it.
 // exception: text that starts outside/inside a tabset and ends
-// inside/outside that tabset.
+// inside/outside that tabset. 
 function highlight(searchStr, el) {
   const matches = searchMatches(searchStr, el);
 
@@ -5775,143 +5775,143 @@ display: block !important;
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../index.html">
+    <a class="nav-link" href="../index.html"> 
 <span class="menu-text">Home</span></a>
-  </li>
+  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-start" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Start</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-start">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-start">    
         <li>
     <a class="dropdown-item" href="../demarrage.html">
  <span class="dropdown-text">Overview</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../installation.html">
  <span class="dropdown-text">Technical installation</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../autre_materiel/connexion-ssh-github-rstudio.html">
  <span class="dropdown-text">GitHub and RStudio connection</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../calendrier.html">
  <span class="dropdown-text">Calendar</span></a>
-  </li>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-modules" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Modules</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-modules">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-modules">    
         <li>
     <a class="dropdown-item" href="../modules.html">
  <span class="dropdown-text">Overview</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_01/index.html">
  <span class="dropdown-text">Module 01 - Data science dive</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_02/index.html">
  <span class="dropdown-text">Module 02 - GitHub and data visualization</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_03/index.html">
  <span class="dropdown-text">Module 03 - Categories in all their forms</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_04/index.html">
  <span class="dropdown-text">Module 04 - Factors and data cleaning</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_05/index.html">
  <span class="dropdown-text">Module 05 - Explore and understand relationships between variables</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_06/index.html">
  <span class="dropdown-text">Module 06 - Collaboration and reproducibility in GitHub</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_07/index.html">
  <span class="dropdown-text">Module 07 - Visualization, ethics and data security</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_08/index.html">
  <span class="dropdown-text">Module 08 - Automation and web exploration</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_09/index.html">
  <span class="dropdown-text">Module 09 - Prediction and bias</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_10/index.html">
  <span class="dropdown-text">Module 10 - Beyond data: text and dashboard</span></a>
-  </li>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-assessments" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Assessments</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-assessments">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-assessments">    
         <li>
     <a class="dropdown-item" href="../evaluations.html">
  <span class="dropdown-text">Overview</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../examen.html">
  <span class="dropdown-text">Exam</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../defis.html">
  <span class="dropdown-text">Challenges</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../affiche_litteratie_donnees.html">
  <span class="dropdown-text">Data literacy poster</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../projet_session/index.html">
  <span class="dropdown-text">Session project</span></a>
-  </li>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Resources</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">    
         <li>
     <a class="dropdown-item" href="../ressources.html">
  <span class="dropdown-text">Overview</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../livres.html">
  <span class="dropdown-text">Books and readings</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../packages.html">
  <span class="dropdown-text">R packages</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../donnees.html">
  <span class="dropdown-text">Datasets</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../supports_classe.html">
  <span class="dropdown-text">Class supports</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../ia.html">
  <span class="dropdown-text">AI and help</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../boite_outils.html">
  <span class="dropdown-text">Toolkit</span></a>
-  </li>
+  </li>  
     </ul>
   </li>
 </ul>
@@ -5928,7 +5928,7 @@ display: block !important;
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Plan</h2>
-
+   
   <ul>
   <li><a href="#mission" id="toc-mission" class="nav-link active" data-scroll-target="#mission">Mission</a></li>
   <li><a href="#expected-contract" id="toc-expected-contract" class="nav-link" data-scroll-target="#expected-contract">Expected Contract</a></li>
@@ -5955,11 +5955,11 @@ display: block !important;
 
 <div class="quarto-title-meta">
 
-
-
-
+    
+  
+    
   </div>
-
+  
 
 
 </header>
@@ -5968,7 +5968,7 @@ display: block !important;
 <section id="mission" class="level2">
 <h2 class="anchored" data-anchor-id="mission">Mission</h2>
 <p>In adventure 8, you built the pieces needed to extract metadata from a Données Québec search page. The challenge now is to turn that work into a stable, testable and reusable function.</p>
-<p>Submit an <code>IDUL.R</code> file in the GitHub repository created from the <code>STT-1100/aventure-8</code> template.</p>
+<p>This is an individual challenge. Keep the filename <code>IDUL.R</code> and work in your assigned GitHub repository.</p>
 </section>
 <section id="expected-contract" class="level2">
 <h2 class="anchored" data-anchor-id="expected-contract">Expected Contract</h2>
@@ -6020,43 +6020,28 @@ Important
 <li>Locate metadata elements with <code>.dqc-org-cat</code>.</li>
 <li>Build a helper function to clean labels.</li>
 <li>Group everything in <code>scrape_page(url)</code>.</li>
-<li>Test the function on a local test page or on a public Données Québec page.</li>
+<li>Test the function on both HTML files in <code>tests/</code>.</li>
 <li>Place only the final required code in <code>IDUL.R</code>.</li>
 </ol>
 </section>
 <section id="local-tests" class="level2">
 <h2 class="anchored" data-anchor-id="local-tests">Local Tests</h2>
-<p>The template repository contains a local test. After completing your function:</p>
-<ol type="1">
-<li>In RStudio’s <code>Files</code> pane, open the <code>tests</code> folder.</li>
-<li>Click <code>test_scrape_page.R</code> to open the file.</li>
-<li>Click the <code>Source</code> button above the file.</li>
-<li>Read the result in the Console.</li>
-</ol>
-<p>The test checks that:</p>
-<ul>
-<li><code>IDUL.R</code> can be loaded without error;</li>
-<li>the <code>scrape_page()</code> function exists;</li>
-<li>the result is a <code>data.frame</code>;</li>
-<li>the columns are exactly <code>titre</code>, <code>producteur</code>, <code>categorie</code>;</li>
-<li>a small local HTML page returns two complete rows.</li>
-</ul>
-<p>The local HTML page provided by the template is a fallback mode if the portal changes or if no network connection is available during testing. Your function must therefore handle a local HTML source with the same output contract as a public page.</p>
-<p>These tests do not replace the final assessment, but they detect the most common mistakes before submission.</p>
+<p>From the root of your individual repository, restart R and run the command below in the RStudio Console. The test script loads <code>IDUL.R</code> itself.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;tests/test_scrape_page.R&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The first file has two complete French records. The second has three records, English labels and missing fields. The test checks the exact values, column order and alignment of missing entries. It should print <code>Tests locaux reussis.</code> once your function handles both pages.</p>
 </section>
 <section id="ethics-and-server-load" class="level2">
 <h2 class="anchored" data-anchor-id="ethics-and-server-load">Ethics and Server Load</h2>
-<p>For the challenge, your function must scrape one page at a time. If you later write a loop over several pages, add a pause with <code>Sys.sleep(1)</code> between requests.</p>
-<p>Do not bypass protection mechanisms. Do not launch large automated collections. The <code>robots.txt</code> file provides a useful technical signal, but it does not replace terms of use, caution or respect for server load.</p>
+<p>Use both local files for the loop. Review the <a href="https://www.donneesquebec.ca/robots.txt">current robots.txt</a> and terms of use before considering a live collection. On November 21, 2026, the portal excluded the catalogue pagination URLs and requested a ten-second delay. For this challenge, a local run is sufficient.</p>
 </section>
 <section id="deliverable" class="level2">
 <h2 class="anchored" data-anchor-id="deliverable">Deliverable</h2>
-<p>Submit the GitHub repository generated from the <code>STT-1100/aventure-8</code> template.</p>
+<p>Commit and push to your individual course repository. Verify the latest version on GitHub.</p>
 <p>The repository must contain:</p>
 <ul>
 <li>the <code>IDUL.R</code> file;</li>
 <li>the <code>scrape_page(url)</code> function;</li>
-<li>the test file provided in <code>tests/</code>;</li>
+<li>the supplied test script and both HTML files in <code>tests/</code>;</li>
 <li>no unnecessary downloaded data.</li>
 </ul>
 </section>
@@ -6449,7 +6434,7 @@ display: none !important;
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -6469,11 +6454,11 @@ display: none !important;
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -6555,7 +6540,7 @@ display: none !important;
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -6630,7 +6615,7 @@ display: none !important;
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -6658,7 +6643,7 @@ display: none !important;
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -6682,7 +6667,7 @@ display: none !important;
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -6722,7 +6707,7 @@ display: none !important;
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it
+              // cook up a div (if necessary) and position it 
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");

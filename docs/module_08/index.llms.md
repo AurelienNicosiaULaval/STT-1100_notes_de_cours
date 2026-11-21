@@ -73,9 +73,9 @@ Pour vous préparer, consultez les ressources suivantes :
 
 #### Aide-mémoires Posit
 
-- [Apply functions with purrr :: Cheatsheet](https://rstudio.github.io/cheatsheets/purrr.pdf)
+- [Apply functions with purrr :: Cheatsheet](https://rstudio.github.io/cheatsheets/purrr.pdf)  
   Automatisation avec `map()` et fonctions apparentées.
-- [String manipulation with stringr :: Cheatsheet](https://rstudio.github.io/cheatsheets/strings.pdf)
+- [String manipulation with stringr :: Cheatsheet](https://rstudio.github.io/cheatsheets/strings.pdf)  
   Nettoyage et extraction de texte après la collecte.
 
 Vérification Après les lectures, faites le [mini-test formatif](mini_test.llms.md).
@@ -98,10 +98,10 @@ Arrêtez-vous après chaque résultat important et formulez ce qu’il montre.
 
 Vous devrez concevoir une fonction `scrape_page(url)` qui :
 
-- prend en entrée une URL d’une page de recherche de Données Québec ;
+- accepte un chemin HTML local ou l’URL d’une page compatible de Données Québec ;
 - retourne un `data.frame` avec les colonnes `titre`, `producteur`, `categorie`.
 
-Vous remettrez cette fonction dans un fichier `IDUL.R` dans le dépôt template `STT-1100/aventure-8`. La consigne complète est disponible dans la page [Défi 8](defi.llms.md).
+Vous remettrez cette fonction dans un fichier `IDUL.R` dans votre dépôt individuel du cours. La consigne complète est disponible dans la page [Défi 8](defi.llms.md).
 
 4 Exercices Pratiquer sélecteurs, fonctions, boucles et limites de collecte. [Exercices](exercices.llms.md) Ouvrir la carteRéduire
 
@@ -133,7 +133,7 @@ Confidentialité Ne transmettez aucune donnée personnelle, confidentielle ou pr
 
 ### Bases de données
 
-[Télécharger le dossier de travail du module (.zip)](../downloads/donnees/stt1100-module-08-fr.zip)
+[Télécharger le dossier des exercices de consolidation (.zip)](../downloads/donnees/stt1100-module-08-fr.zip)
 
 [Pages web analysées avec rvest](../donnees.llms.md#dataset-card-web-pages-module-08) [Catalogue Données Québec](data/catalogue_donnees_quebec.llms.md) [Catalogue avec catégories absentes](data/catalogue_donnees_quebec_irregulier.llms.md) [Événements du SIT Québec](data/evenements_sit_quebec.llms.md)
 

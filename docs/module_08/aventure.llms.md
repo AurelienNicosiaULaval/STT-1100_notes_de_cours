@@ -24,7 +24,7 @@ Organisation et contexte Institut québécois pour les données durables
 
 Mission Créer un outil de scraping robuste, testable et respectueux
 
-Données Page Données Québec ou petite page HTML locale de test
+Données Deux pages HTML pédagogiques du dépôt individuel
 
 Livrable `IDUL.R` avec `scrape_page()`
 
@@ -33,292 +33,154 @@ Livrable `IDUL.R` avec `scrape_page()`
 - Comprendre les bases du web scraping avec `rvest`.
 - Créer une fonction pour extraire des métadonnées depuis une page web.
 - Automatiser l’extraction sur plusieurs pages.
-- Explorer les tendances dans les données ouvertes du Québec.
+- Résumer les producteurs et les catégories de cinq fiches pédagogiques.
 - Évaluer les limites éthiques et techniques d’une collecte automatisée.
 
 > **NOTE:**
 >
 > - Vous lisez la structure d’une page web comme une source de données.
 > - Vous transformez une extraction manuelle en fonction réutilisable.
-> - Vous testez votre fonction sur une page locale pour rester indépendant·e des changements du portail.
+> - Vous testez votre fonction sur deux pages locales pour rester indépendant·e des changements du portail.
 > - Vous reliez le code à des limites éthiques : `robots.txt`, conditions d’utilisation et charge serveur.
+
+## Ouvrir son dépôt individuel
+
+Ouvrez dans RStudio la copie du dépôt qui vous a été attribuée. Dans le panneau **Files**, vous devez voir `IDUL.R` et le dossier `tests/` au même niveau. Conservez le nom `IDUL.R`. Si nécessaire, installez `rvest`, `purrr` et `dplyr` depuis le panneau **Packages**.
+
+Marie-Pier vous confie deux petites pages HTML pédagogiques qui reproduisent la structure d’un catalogue. La première contient deux fiches complètes. Sur la seconde, des métadonnées sont en anglais et certains champs sont absents. Le ZIP des exercices de consolidation sert à une activité distincte.
 
 ## Avant de scraper : vérifier le contexte
 
-> **IMPORTANT:**
->
-> *Que peut-on extraire de ce portail? Le scraping est-il raisonnable ici?*
+Ouvrez le [fichier robots.txt de Données Québec](https://www.donneesquebec.ca/robots.txt) dans votre navigateur. Lors de la vérification du 21 novembre 2026, il affichait `Crawl-Delay: 10` et `Disallow: /recherche/dataset/*?`. Cette deuxième règle couvre les liens de pagination du catalogue, par exemple `/recherche/dataset/?page=2`.
 
-Un premier réflexe consiste à consulter le fichier `robots.txt`. Ce fichier indique les chemins qu’un site demande aux robots d’éviter. Il ne remplace pas les conditions d’utilisation, le jugement éthique, ni le respect de la charge serveur, mais il donne un signal utile avant d’automatiser une collecte.
-
-``` r
-robots <- safe_read_lines(
-  "https://www.donneesquebec.ca/robots.txt",
-  fallback = c(
-    "User-agent: *",
-    "Disallow: /api/",
-    "Disallow: /dataset/rate/"
-  )
-)
-
-cat("Contenu du fichier robots.txt :\n")
-```
-
-    Contenu du fichier robots.txt :
-
-``` r
-writeLines(robots)
-```
-
-    User-agent: *
-    Disallow: /api/
-    Disallow: /dataset/rate/
-
-``` r
-disinstructions <- robots[grepl("^Disallow", robots)]
-
-cat("\nChemins interdits aux robots :\n")
-```
-
-
-    Chemins interdits aux robots :
-
-``` r
-writeLines(disinstructions)
-```
-
-    Disallow: /api/
-    Disallow: /dataset/rate/
-
-> **WARNING:**
->
-> Un `robots.txt` qui n’interdit pas explicitement une page ne signifie pas que tout est automatiquement acceptable. Pour ce module, nous limiterons la collecte à quelques pages de résultats publiques, avec une pause entre les requêtes et sans contourner de mécanisme de protection.
+**Marie-Pier vous demande** si espacer les requêtes de dix secondes suffirait pour parcourir ces pages. Repérez la ligne qui motive votre réponse. Pour la séance, vous allez faire tourner votre boucle sur les deux fichiers du dépôt. Si le portail est indisponible, utilisez les deux directives datées ci-dessus pour la discussion.
 
 ## Comprendre le web scraping avec `rvest`
 
-Dans cette section, vous découvrez les fonctions essentielles du package `rvest`. L’objectif est d’extraire du contenu HTML structuré depuis une page de recherche.
+Dans la **Console** de RStudio, ouvrez la première page et comptez les blocs de résultats.
 
 ``` r
-url <- "https://www.donneesquebec.ca/recherche/?sort=metadata_modified+desc&page=1"
-page <- safe_read_html(url)
-page
-```
-
-    {html_document}
-    <html>
-    [1] <body>\n<div class="dataset-content">\n<h3 class="dataset-heading short"> ...
-
-Dans le rendu du cours, `safe_read_html()` utilise une copie locale stable qui reproduit la structure de résultats de Données Québec. Dans votre propre travail, vous pourrez tester la même fonction avec l’URL publique si le site est disponible.
-
-> **IMPORTANT:**
->
-> *Peux-tu me montrer à quoi ressemble la structure de cette page? Est-ce que tu peux repérer un élément intéressant?*
-
-On peut maintenant cibler les éléments HTML avec `html_elements()` :
-
-``` r
-blocs <- html_elements(page, ".dataset-content")
+page <- rvest::read_html("tests/fixture_donnees_quebec.html")
+blocs <- rvest::html_elements(page, ".dataset-content")
 length(blocs)
 ```
 
-    [1] 20
+Vous devriez obtenir **2**. Examinez la première fiche et repérez son titre, puis les deux lignes qui identifient son producteur et sa catégorie.
 
 ``` r
-blocs[[1]]
-```
-
-    {html_node}
-    <div class="dataset-content">
-    [1] <h3 class="dataset-heading short"><a>Avertissement routier</a></h3>\n
-    [2] <div class="dqc_donne_spat"><img src="/recherche/images/2_icone_g.png" al ...
-    [3] <div class="dqc-org-cat">Organisation : Ministère des Transports et de la ...
-    [4] <div class="dqc-org-cat">Catégories : Infrastructures; Transport</div>\n
-    [5] <div class="dqc-notes"> Localisation des avertissements tels que les ferm ...
-
-Pour extraire le texte d’un élément HTML :
-
-``` r
-html_text2(blocs[[1]])
-```
-
-    [1] "Avertissement routier\nOrganisation : Ministère des Transports et de la Mobilité durable\nCatégories : Infrastructures; Transport\nLocalisation des avertissements tels que les fermetures de route et de pont ou d'incident empêchant le libre passage sur un segment routier ou sur une structure."
-
-Maintenant, testons l’extraction du titre :
-
-``` r
-html_elements(blocs[[1]], ".dataset-heading a") |>
-  html_text2()
-```
-
-    [1] "Avertissement routier"
-
-Et pour le producteur? Il faut repérer une sous-structure contenant l’information :
-
-``` r
-infos <- html_elements(blocs[[1]], ".dqc-org-cat") |>
-  html_text2()
-
+rvest::html_element(blocs[[1]], ".dataset-heading a") |>
+  rvest::html_text2()
+infos <- rvest::html_elements(blocs[[1]], ".dqc-org-cat") |>
+  rvest::html_text2()
 infos
 ```
 
-    [1] "Organisation : Ministère des Transports et de la Mobilité durable"
-    [2] "Catégories : Infrastructures; Transport"
-
-On peut filtrer le bon élément avec `grepl()` puis nettoyer la chaîne avec `sub()` :
-
-``` r
-producteur <- extraire_valeur(
-  infos,
-  "^(Organisation|Organisme|Producteur|Producer|Organization)\\s*:?\\s*"
-)
-
-producteur
-```
-
-    [1] "Ministère des Transports et de la Mobilité durable"
-
-> **TIP:**
->
-> Pourquoi utiliser `map_chr()`?
->
-> `map_chr()` appartient au package `purrr`, qui fait partie du `tidyverse`. Cette fonction applique une fonction à chaque élément d’une liste et retourne un vecteur de caractères. C’est exactement ce qu’il faut lorsqu’on veut une valeur texte par bloc HTML.
->
-> ``` r
-> producteurs <- map_chr(blocs, function(bloc) {
->   infos <- html_elements(bloc, ".dqc-org-cat") |>
->     html_text2()
->
->   extraire_valeur(
->     infos,
->     "^(Organisation|Organisme|Producteur|Producer|Organization)\\s*:?\\s*"
->   )
-> })
-> ```
-
-> **TIP:**
->
-> À vous de jouer : à partir de ce même bloc HTML, trouvez comment extraire les catégories associées à chaque jeu de données. Attention, le libellé observé peut être `Catégorie`, `Catégories`, `Category` ou `Categories`.
+`html_elements()` récupère toutes les correspondances. `html_element()` garde une position par fiche, y compris lorsqu’un titre est absent. Cette distinction évite d’associer un titre au mauvais producteur.
 
 ## Création guidée de la fonction `scrape_page()`
 
-Marie-Pier souhaite que vous créiez une fonction réutilisable nommée `scrape_page()`. Elle prend en argument une URL et retourne un `data.frame` avec exactement les colonnes suivantes :
+Ouvrez maintenant **`IDUL.R`**. Placez d’abord cette fonction auxiliaire dans le fichier. Elle choisit la première ligne dont le préfixe correspond au motif, enlève ce préfixe et renvoie `NA_character_` si la valeur manque.
 
-- `titre`;
-- `producteur`;
-- `categorie`.
+``` r
+extraire_valeur <- function(textes, motif) {
+  lignes <- grep(motif, textes, value = TRUE, ignore.case = TRUE)
+  if (length(lignes) == 0) return(NA_character_)
+  valeur <- trimws(sub(motif, "", lignes[1], ignore.case = TRUE))
+  if (!nzchar(valeur)) return(NA_character_)
+  valeur
+}
+```
 
-Ces noms de colonnes seront utilisés dans les tests automatiques.
+Pour l’essayer, enregistrez `IDUL.R`, cliquez sur **Source**, puis exécutez ceci dans la console. La première commande doit retourner `Ministere de l'Environnement`, tel qu’il est écrit dans le fichier. La seconde doit retourner `NA`.
 
-> **NOTE:**
->
-> Le dépôt template contient une petite page HTML locale pour tester la fonction même si le portail change ou si le réseau est indisponible. Votre fonction doit donc fonctionner avec une page publique et avec cette source locale, sans changer le contrat de sortie.
+``` r
+extraire_valeur(infos, "^Organisation[[:space:]]*:[[:space:]]*")
+extraire_valeur(character(), "^Organisation[[:space:]]*:[[:space:]]*")
+```
 
-Voici un squelette à compléter :
+Dans le squelette, `lapply()` prépare une liste de textes par fiche. Puis `map_chr()` appelle votre fonction auxiliaire sur chaque élément de cette liste et conserve une valeur de type caractère par fiche. Même quand le champ manque, la fiche garde donc sa place dans le tableau.
+
+Remplacez ensuite la fonction `scrape_page()` de départ par le squelette ci-dessous, dans le même fichier. **À vous de compléter l’extraction des catégories.** Repérez les quatre libellés à gérer dans le [contrat du défi](../module_08/defi.llms.md). Conservez le contenu d’une catégorie multiple dans une seule cellule.
 
 ``` r
 scrape_page <- function(url) {
   page <- rvest::read_html(url)
-
   blocs <- rvest::html_elements(page, ".dataset-content")
-
-  titres <- rvest::html_elements(blocs, ".dataset-heading a") |>
+  titres <- rvest::html_element(blocs, ".dataset-heading a") |>
     rvest::html_text2()
+  titres[titres %in% ""] <- NA_character_
 
-  producteurs <- purrr::map_chr(blocs, function(bloc) {
-    infos <- rvest::html_elements(bloc, ".dqc-org-cat") |>
-      rvest::html_text2()
-
-    # Extraire l'organisation ou le producteur.
+  infos <- lapply(blocs, function(bloc) {
+    rvest::html_elements(bloc, ".dqc-org-cat") |> rvest::html_text2()
+  })
+  motif <- "^(Organisation|Organisme|Producteur|Producer|Organization)[[:space:]]*:[[:space:]]*"
+  producteurs <- purrr::map_chr(infos, extraire_valeur, motif = motif)
+  categories <- purrr::map_chr(infos, function(textes) {
+    # À compléter : adapter le motif et appeler extraire_valeur().
+    NA_character_
   })
 
-  categories <- purrr::map_chr(blocs, function(bloc) {
-    infos <- rvest::html_elements(bloc, ".dqc-org-cat") |>
-      rvest::html_text2()
-
-    # Extraire la catégorie ou les catégories.
-  })
-
-  data.frame(
-    titre = titres,
-    producteur = producteurs,
-    categorie = categories,
-    stringsAsFactors = FALSE
-  )
+  data.frame(titre = titres, producteur = producteurs, categorie = categories)
 }
 ```
 
-> **NOTE:**
->
-> Testez votre fonction avec la page 3. Elle devrait retourner 20 lignes et exactement les colonnes `titre`, `producteur`, `categorie`.
+Enregistrez le fichier. Redémarrez R depuis le menu **Session**, en restant à la racine du projet. Exécutez les deux lignes suivantes dans la **Console**. Le test vérifie d’abord les deux fiches complètes, puis les trois fiches de la seconde page. Tant que l’extraction des catégories reste à compléter, il doit signaler un échec.
+
+``` r
+source("IDUL.R")
+source("tests/test_scrape_page.R")
+```
+
+Le message `Tests locaux reussis.` confirme les deux vérifications. La commande `source("IDUL.R")` charge aussi votre fonction dans la nouvelle session pour la suite de l’aventure.
 
 ## Répétition manuelle, puis boucle `for`
 
-Testez maintenant l’extraction des cinq premières pages en appelant plusieurs fois votre fonction :
+Marie-Pier vous remet maintenant les deux fichiers à traiter ensemble. Commencez par les comparer. Vous devez obtenir successivement **2** et **3** lignes.
 
 ``` r
-p1 <- scrape_page("https://www.donneesquebec.ca/recherche/?sort=metadata_modified+desc&page=1")
-p2 <- scrape_page("https://www.donneesquebec.ca/recherche/?sort=metadata_modified+desc&page=2")
+fichiers <- c("tests/fixture_donnees_quebec.html", "tests/catalogue_page_2.html")
+nrow(scrape_page(fichiers[1]))
+nrow(scrape_page(fichiers[2]))
 ```
 
-> **TIP:**
->
-> Marie-Pier : *Est-ce que tu as remarqué ce qui change dans l’URL à chaque fois? Peux-tu généraliser ce comportement?*
-
-Rappel du module 1 : une boucle permet d’automatiser un comportement répétitif.
+Dans une boucle, seul le chemin du fichier change. Ajoutez sa provenance à chaque ligne pour pouvoir vérifier ce qui a été lu.
 
 ``` r
 resultats <- data.frame()
-
-for (i in 1:5) {
-  url <- paste0(
-    "https://www.donneesquebec.ca/recherche/?sort=metadata_modified+desc&page=",
-    i
-  )
-
-  cat("Page", i, "en cours...\n")
-  page_data <- scrape_page(url)
-
-  resultats <- bind_rows(resultats, page_data)
-  Sys.sleep(1)
+for (fichier in fichiers) {
+  extrait <- scrape_page(fichier)
+  extrait$source <- basename(fichier)
+  resultats <- dplyr::bind_rows(resultats, extrait)
 }
+```
+
+Vérifiez que vous obtenez cinq lignes et que les deux fichiers contribuent au résultat.
+
+``` r
+table(resultats$source)
+nrow(resultats)
 ```
 
 ## Exploration guidée par Marie-Pier
 
-Utilisez le tableau `resultats` pour répondre aux questions de votre cliente. Elle attend des résultats précis et prudents.
+**Quels producteurs sont représentés dans ce petit catalogue ?** Comptez les fiches par producteur en conservant la ligne des valeurs manquantes. Vérifiez le résultat en revenant aux trois fiches du second fichier.
 
-> **IMPORTANT:**
->
-> 1.  Quelles sont les catégories de jeux de données les plus fréquentes?
-> 2.  Quels organismes publient le plus?
-> 3.  Observe-t-on une diversité de domaines ou une concentration sur quelques thèmes?
+``` r
+dplyr::count(resultats, producteur, sort = TRUE)
+```
+
+**Quelles catégories reviennent le plus souvent ?** Une fiche peut porter deux catégories séparées par un point-virgule. Décidez si vous comptez les combinaisons de catégories ou les mentions de chaque catégorie. Expliquez à Marie-Pier ce qu’une unité représente dans votre tableau et combien de fiches sont sans catégorie. Formulez une conclusion qui se limite aux cinq fiches pédagogiques.
 
 ## Réflexion éthique
 
-> **NOTE:**
->
-> Rendez compte brièvement :
->
-> - ce que le fichier `robots.txt` indique;
-> - les limites de cette vérification;
-> - les comportements adoptés pour rester respectueux, par exemple limiter le nombre de pages, ajouter une pause et ne pas contourner de protection;
-> - la situation de deux autres sites web, par exemple `bonjourquebec.com` ou `ulaval.ca`, en vous appuyant sur `robots.txt` ou les conditions d’utilisation.
+Dans vos notes de séance, formulez une recommandation à Marie-Pier. Appuyez-vous sur une directive effectivement lue, expliquez ce qu’il faudrait vérifier dans les conditions d’utilisation avant une collecte réelle et indiquez pourquoi les fichiers locaux conviennent à cette démonstration. Pour prolonger la discussion, comparez les indications de deux autres sites, par exemple `bonjourquebec.com` et `ulaval.ca`.
 
 ## Défi à remettre
 
-Le défi associé à cette aventure est décrit dans la page [Défi 8 - Fonction de scraping](../module_08/defi.llms.md).
-
-Vous devrez remettre un fichier `IDUL.R` contenant votre fonction `scrape_page()`. Le dépôt de départ est le template GitHub `STT-1100/aventure-8`.
+Le [défi 8](../module_08/defi.llms.md) est **individuel**. L’exploration et la discussion servent au travail en classe. Pour la remise, conservez `IDUL.R` à la racine et les fichiers fournis dans `tests/`. Faites **Commit**, puis **Push**, et vérifiez sur GitHub que votre dernière version de `IDUL.R` apparaît dans votre dépôt.
 
 Travail réalisé
 
-À la fin de l’aventure, vérifiez que votre travail comprend les éléments suivants. Il ne s’agit pas d’un portfolio séparé.
-
-- le contrat de sortie de `scrape_page()`;
-- un test réussi sur une page HTML locale;
-- une note d’éthique sur `robots.txt`, la charge serveur et les conditions d’utilisation;
-- une courte exploration des résultats, si une page publique est disponible.
-
-## Conclusion de l’aventure
-
-Vous avez conçu un outil de scraping fonctionnel et automatisable, utilisé une boucle `for`, extrait des métadonnées structurées et approfondi votre compréhension de l’éthique du scraping.
+- Une fonction qui lit une page et conserve les champs manquants.
+- Un test réussi dans une session R neuve.
+- Une boucle sur deux fichiers et une réponse à Marie-Pier fondée sur les cinq fiches.

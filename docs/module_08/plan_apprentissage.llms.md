@@ -44,14 +44,14 @@ Le défi consiste à produire un fichier `IDUL.R` contenant une fonction `scrape
 
 La fonction doit :
 
-- prendre en entrée l’URL d’une page de recherche de Données Québec;
+- prendre en entrée un chemin HTML local ou l’URL d’une page de recherche compatible de Données Québec;
 - retourner un `data.frame` avec exactement les colonnes `titre`, `producteur`, `categorie`;
 - gérer les libellés `Catégorie` et `Catégories`;
 - pouvoir être chargée et testée dans une nouvelle session R.
 
 Consigne complète : [Défi 8 - Fonction de scraping](../module_08/defi.llms.md)
 
-Dépôt de départ : `STT-1100/aventure-8`
+Travaillez dans le dépôt individuel qui vous a été attribué. Les deux pages HTML de l’aventure se trouvent dans `tests/`.
 
 ## Exercices de consolidation
 

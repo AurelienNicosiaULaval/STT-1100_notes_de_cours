@@ -1572,7 +1572,7 @@ const initMatch = () => ({
   i: 0,
   lohisByNode: new Map()
 })
-/**
+/** 
  * keeps track of the start (lo) and end (hi) index of the match per node (leaf)
  * note: mutates the contents of `matchContext`
  */
@@ -1584,16 +1584,16 @@ const advanceMatch = (leaf, leafi, matchContext) => {
   matchContext.lohisByNode.set(leaf, { lo: curLoHi?.lo ?? leafi, hi: leafi })
 }
 /**
- * Finds all non-overlapping matches for a search string in the document.
+ * Finds all non-overlapping matches for a search string in the document. 
  * The search string may be split between multiple consecutive leaf nodes.
- *
+ * 
  * Whitespace in the search string must be present in the document to match, but
  * there may be addititional whitespace in the document that is ignored.
- *
+ * 
  * e.g. searching for `dogs rock` would match `dogs  \n <span> rock</span>`,
- * and would contribute the match
+ * and would contribute the match 
  * `{ i:9, els: new Map([[textNode, {lo:0, hi:8}],[spanNode,{lo:0,hi:5}]]) }`
- *
+ * 
  * @returns {Map<HTMLElement,{lo:number,hi:number}>[]}
  */
 function searchMatches(inSearch, el) {
@@ -1638,7 +1638,7 @@ function searchMatches(inSearch, el) {
   return matches
 }
 
-/**
+/** 
  * e.g. `markMatches(myTextNode, [[0,5],[12,15]])` would wrap the
  * character sequences in myTextNode from 0-5 and 12-15 in marks.
  * Its important to mark all sequences in a text node at once
@@ -1700,7 +1700,7 @@ function scrollToFirstVisibleMatch(mainEl) {
  *
  * arrayMapPush(m, 'dog', 'Max')
  * console.log(m) // Map { dog->['Max'] }
- *
+ * 
  * arrayMapPush(m, 'dog', 'Samba')
  * arrayMapPush(m, 'cat', 'Scruffle')
  * console.log(m) // Map { dog->['Max', 'Samba'], cat->['Scruffle'] }
@@ -1714,7 +1714,7 @@ const arrayMapPush = (map, key, item) => {
 // copy&paste any string from a quarto page and
 // this should find that string in the page and highlight it.
 // exception: text that starts outside/inside a tabset and ends
-// inside/outside that tabset.
+// inside/outside that tabset. 
 function highlight(searchStr, el) {
   const matches = searchMatches(searchStr, el);
 
@@ -6271,143 +6271,143 @@ display: block !important;
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../index.html">
+    <a class="nav-link" href="../index.html"> 
 <span class="menu-text">Accueil</span></a>
-  </li>
+  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-démarrage" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Démarrage</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-démarrage">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-démarrage">    
         <li>
     <a class="dropdown-item" href="../demarrage.html">
  <span class="dropdown-text">Vue d’ensemble</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../installation.html">
  <span class="dropdown-text">Installation technique</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../autre_materiel/connexion-ssh-github-rstudio.html">
  <span class="dropdown-text">Connexion GitHub et RStudio</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../calendrier.html">
  <span class="dropdown-text">Calendrier</span></a>
-  </li>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-modules" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Modules</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-modules">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-modules">    
         <li>
     <a class="dropdown-item" href="../modules.html">
  <span class="dropdown-text">Vue d’ensemble</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_01/index.html">
  <span class="dropdown-text">Module 01 - Plongée en science des données</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_02/index.html">
  <span class="dropdown-text">Module 02 - GitHub et visualisation de données</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_03/index.html">
  <span class="dropdown-text">Module 03 - Les catégories sous toutes leurs formes</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_04/index.html">
  <span class="dropdown-text">Module 04 - Facteurs et nettoyage de données</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_05/index.html">
  <span class="dropdown-text">Module 05 - Explorer et comprendre les relations entre les variables</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_06/index.html">
  <span class="dropdown-text">Module 06 - Collaboration et reproductibilité dans GitHub</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_07/index.html">
  <span class="dropdown-text">Module 07 - Visualisation, éthique et sécurisation des données</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_08/index.html">
  <span class="dropdown-text">Module 08 - Automatisation et exploration du web</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_09/index.html">
  <span class="dropdown-text">Module 09 - Prédiction et biais</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../module_10/index.html">
  <span class="dropdown-text">Module 10 - Au-delà des données : texte et tableau de bord</span></a>
-  </li>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-valuations" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Évaluations</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-valuations">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-valuations">    
         <li>
     <a class="dropdown-item" href="../evaluations.html">
  <span class="dropdown-text">Vue d’ensemble</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../examen.html">
  <span class="dropdown-text">Examen</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../defis.html">
  <span class="dropdown-text">Défis</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../affiche_litteratie_donnees.html">
  <span class="dropdown-text">Affiche de littératie des données</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../projet_session/index.html">
  <span class="dropdown-text">Projet de session</span></a>
-  </li>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ressources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Ressources</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-ressources">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ressources">    
         <li>
     <a class="dropdown-item" href="../ressources.html">
  <span class="dropdown-text">Vue d’ensemble</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../livres.html">
  <span class="dropdown-text">Livres et lectures</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../packages.html">
  <span class="dropdown-text">Packages R</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../donnees.html">
  <span class="dropdown-text">Bases de données</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../supports_classe.html">
  <span class="dropdown-text">Supports de classe</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../ia.html">
  <span class="dropdown-text">IA et aide</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="../boite_outils.html">
  <span class="dropdown-text">Boîte à outils</span></a>
-  </li>
+  </li>  
     </ul>
   </li>
 </ul>
@@ -6424,7 +6424,7 @@ display: block !important;
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Plan</h2>
-
+   
   <ul>
   <li><a href="#mission" id="toc-mission" class="nav-link active" data-scroll-target="#mission">Mission</a></li>
   <li><a href="#contrat-attendu" id="toc-contrat-attendu" class="nav-link" data-scroll-target="#contrat-attendu">Contrat attendu</a></li>
@@ -6451,11 +6451,11 @@ display: block !important;
 
 <div class="quarto-title-meta">
 
-
-
-
+    
+  
+    
   </div>
-
+  
 
 
 </header>
@@ -6464,7 +6464,7 @@ display: block !important;
 <section id="mission" class="level2">
 <h2 class="anchored" data-anchor-id="mission">Mission</h2>
 <p>Dans l’aventure 8, vous avez construit les pièces nécessaires pour extraire des métadonnées à partir d’une page de recherche du portail Données Québec. Le défi consiste maintenant à transformer ce travail en une fonction stable, testable et réutilisable.</p>
-<p>Vous devez remettre un fichier <code>IDUL.R</code> dans le dépôt GitHub créé à partir du template <code>STT-1100/aventure-8</code>.</p>
+<p>Le défi est individuel. Conservez le nom <code>IDUL.R</code> et travaillez dans le dépôt GitHub qui vous a été attribué.</p>
 </section>
 <section id="contrat-attendu" class="level2">
 <h2 class="anchored" data-anchor-id="contrat-attendu">Contrat attendu</h2>
@@ -6516,43 +6516,28 @@ Important
 <li>Repérez les éléments de métadonnées avec <code>.dqc-org-cat</code>.</li>
 <li>Construisez une fonction auxiliaire pour nettoyer les libellés.</li>
 <li>Regroupez le tout dans <code>scrape_page(url)</code>.</li>
-<li>Testez la fonction sur une page locale de test ou sur une page publique de Données Québec.</li>
+<li>Testez la fonction sur les deux pages HTML de <code>tests/</code>.</li>
 <li>Placez seulement le code final nécessaire dans <code>IDUL.R</code>.</li>
 </ol>
 </section>
 <section id="tests-locaux" class="level2">
 <h2 class="anchored" data-anchor-id="tests-locaux">Tests locaux</h2>
-<p>Le dépôt template contient un test local. Après avoir complété votre fonction, lancez :</p>
-<ol type="1">
-<li>Dans le panneau <code>Files</code> de RStudio, ouvrez le dossier <code>tests</code>.</li>
-<li>Cliquez sur <code>test_scrape_page.R</code> pour ouvrir le fichier.</li>
-<li>Cliquez sur le bouton <code>Source</code> au-dessus du fichier.</li>
-<li>Lisez le résultat dans la Console.</li>
-</ol>
-<p>Le test vérifie que :</p>
-<ul>
-<li>le fichier <code>IDUL.R</code> peut être chargé sans erreur;</li>
-<li>la fonction <code>scrape_page()</code> existe;</li>
-<li>le résultat est un <code>data.frame</code>;</li>
-<li>les colonnes sont exactement <code>titre</code>, <code>producteur</code>, <code>categorie</code>;</li>
-<li>une petite page HTML de test retourne deux lignes complètes.</li>
-</ul>
-<p>La page HTML locale fournie par le template sert de mode secours si le portail change ou si une connexion réseau n’est pas disponible au moment du test. Votre fonction doit donc traiter une source HTML locale avec le même contrat de sortie qu’une page publique.</p>
-<p>Ces tests ne remplacent pas l’évaluation finale, mais ils permettent de détecter les erreurs les plus fréquentes avant la remise.</p>
+<p>Depuis la racine de votre dépôt individuel, redémarrez R et exécutez cette commande dans la console de RStudio. Le script de test charge lui-même <code>IDUL.R</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;tests/test_scrape_page.R&quot;</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Le premier fichier contient deux fiches complètes en français. Le second contient trois fiches, des libellés anglais et des champs absents. Le test vérifie les valeurs, l’ordre des colonnes et la position des valeurs manquantes. Le message <code>Tests locaux reussis.</code> confirme que la fonction traite les deux pages comme prévu.</p>
 </section>
 <section id="éthique-et-charge-serveur" class="level2">
 <h2 class="anchored" data-anchor-id="éthique-et-charge-serveur">Éthique et charge serveur</h2>
-<p>Pour le défi, votre fonction doit scraper une seule page à la fois. Si vous écrivez ensuite une boucle pour plusieurs pages, ajoutez une pause avec <code>Sys.sleep(1)</code> entre les requêtes.</p>
-<p>Ne contournez pas de mécanisme de protection. Ne lancez pas de collecte massive. Le fichier <code>robots.txt</code> donne un signal technique utile, mais il ne remplace pas les conditions d’utilisation, la prudence et le respect de la charge serveur.</p>
+<p>Utilisez les deux fichiers locaux pour la boucle. Consultez le <a href="https://www.donneesquebec.ca/robots.txt">robots.txt en vigueur</a> et les conditions d’utilisation avant d’envisager une collecte réelle. Le 21 novembre 2026, le portail excluait les adresses de pagination du catalogue et demandait un délai de dix secondes. L’exécution locale suffit pour ce défi.</p>
 </section>
 <section id="livrable" class="level2">
 <h2 class="anchored" data-anchor-id="livrable">Livrable</h2>
-<p>Remettez le dépôt GitHub généré à partir du template <code>STT-1100/aventure-8</code>.</p>
+<p>Faites <strong>Commit</strong>, puis <strong>Push</strong> dans votre dépôt individuel du cours. Vérifiez votre dernière version sur GitHub.</p>
 <p>Le dépôt doit contenir :</p>
 <ul>
 <li>le fichier <code>IDUL.R</code>;</li>
 <li>la fonction <code>scrape_page(url)</code>;</li>
-<li>le fichier de test fourni dans <code>tests/</code>;</li>
+<li>le script de test et les deux pages HTML fournis dans <code>tests/</code>;</li>
 <li>aucune donnée téléchargée inutilement.</li>
 </ul>
 </section>
@@ -6945,7 +6930,7 @@ display: none !important;
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -6965,11 +6950,11 @@ display: none !important;
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copié");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -7051,7 +7036,7 @@ display: none !important;
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -7126,7 +7111,7 @@ display: none !important;
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -7154,7 +7139,7 @@ display: none !important;
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -7178,7 +7163,7 @@ display: none !important;
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -7218,7 +7203,7 @@ display: none !important;
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it
+              // cook up a div (if necessary) and position it 
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
