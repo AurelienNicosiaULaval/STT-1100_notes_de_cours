@@ -58,6 +58,8 @@ Michel gives you the `ecoles_primaires_qc.csv` file. It contains information on 
 Start by loading the data and inspecting its structure.
 
 ``` r
+library(tidyverse)
+
 df_schools <- read_csv("ecoles_primaires_qc.csv")
 
 glimpse(df_schools)
@@ -238,7 +240,7 @@ df_students |>
 
 The challenge associated with this adventure is described on the page [Challenge 9 - Video Capsule](../module_09/defi.llms.md).
 
-You must produce a video capsule of 180 seconds maximum. You may present either your predictive model from Mission 1 or your bias analysis from Mission 2. The starter repository is the GitHub template `STT-1100/aventure-9`.
+You must produce a video capsule of 180 seconds maximum. You may present either your predictive model from Mission 1 or your bias analysis from Mission 2. Use the individual repository provided to you for this module.
 
 Completed work
 

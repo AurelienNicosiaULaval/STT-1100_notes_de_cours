@@ -6075,17 +6075,19 @@ Character card
 <h3 class="anchored" data-anchor-id="step-1-exploration-and-cleaning">Step 1: Exploration and Cleaning</h3>
 <p>Start by loading the data and inspecting its structure.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>df_schools <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;ecoles_primaires_qc.csv&quot;</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(df_schools)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>df_schools <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;ecoles_primaires_qc.csv&quot;</span>)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>df_schools <span class="sc">|&gt;</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">missing_imse =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(IMSE)),</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">missing_sfr =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(SFR)),</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">missing_enrolment =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(Nbre_Eleves))</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(df_schools)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>df_schools <span class="sc">|&gt;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">missing_imse =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(IMSE)),</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">missing_sfr =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(SFR)),</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">missing_enrolment =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(Nbre_Eleves))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>To build the model, use only schools for which the required variables are available.</p>
 <div class="cell">
@@ -6288,7 +6290,7 @@ Note
 <section id="challenge-to-submit" class="level2">
 <h2 class="anchored" data-anchor-id="challenge-to-submit">Challenge to Submit</h2>
 <p>The challenge associated with this adventure is described on the page <a href="../module_09/defi.html">Challenge 9 - Video Capsule</a>.</p>
-<p>You must produce a video capsule of 180 seconds maximum. You may present either your predictive model from Mission 1 or your bias analysis from Mission 2. The starter repository is the GitHub template <code>STT-1100/aventure-9</code>.</p>
+<p>You must produce a video capsule of 180 seconds maximum. You may present either your predictive model from Mission 1 or your bias analysis from Mission 2. Use the individual repository provided to you for this module.</p>
 <!-- completed-work:start -->
 <div class="completed-work">
 <p class="completed-work-title">
@@ -6435,9 +6437,9 @@ display: none !important;
 }
 </style>
 
-<a class="stt-ai-fab" href="https://chatgpt.com/g/g-682d165f32e881918633affa3fe9dfd6-gpt-stt-1100" target="_blank" rel="noopener" aria-label="Ouvrir GPT STT-1100" title="Ouvrir GPT STT-1100">
+<a class="stt-ai-fab" href="https://m365.cloud.microsoft/chat/?titleId=T_fea5f247-af25-18a7-a1db-70ab2ca99014&amp;source=embedded-builder" target="_blank" rel="noopener" aria-label="Ouvrir le Compagnon STT-1100" title="Ouvrir le Compagnon STT-1100">
   <i class="bi bi-stars" aria-hidden="true"></i>
-  <span class="stt-ai-fab__label">GPT STT-1100</span>
+  <span class="stt-ai-fab__label">Copilot · STT-1100</span>
 </a>
 
 <script>
@@ -6548,7 +6550,7 @@ display: none !important;
   function updateAssistantLinkLabel(){
   const link = document.querySelector('.stt-ai-fab');
   if (!link) return;
-  const label = isEnglishPath(window.location.pathname) ? 'Open GPT STT-1100': 'Ouvrir GPT STT-1100';
+  const label = isEnglishPath(window.location.pathname) ? 'Open the STT-1100 Companion': 'Ouvrir le Compagnon STT-1100';
   link.setAttribute('aria-label', label);
   link.setAttribute('title', label);
   }

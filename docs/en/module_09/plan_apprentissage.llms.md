@@ -46,7 +46,7 @@ You must produce a video capsule of 180 seconds maximum. Choose either the predi
 
 Full instructions: [Challenge 9 - Video Capsule](../module_09/defi.llms.md)
 
-Starter repository: `STT-1100/aventure-9`
+In your individual repository, place your video in `video/` or add an accessible link in `LIEN_VIDEO.md`. In both cases, include a transcript or captions.
 
 ## Consolidation Exercises
 

@@ -23,12 +23,7 @@ Ces exercices sont indépendants de l'aventure et du défi. Ils consolident la r
 Les deux fichiers proviennent du jeu [Stratégie québécoise d'économie d'eau potable 2019-2025](https://www.donneesquebec.ca/recherche/dataset/sqeep-2019-2025){target="_blank"} du ministère des Affaires municipales et de l'Habitation. Les données ont été déclarées par les municipalités participantes et approuvées par le Ministère. Elles sont diffusées sous licence CC BY 4.0.
 
 ```{r setup}
-#| include: false
 library(tidyverse)
-
-moyenne_si_disponible <- function(x) {
-  if (all(is.na(x))) NA_real_ else mean(x, na.rm = TRUE)
-}
 ```
 
 ## Bloc A - Explorer une relation linéaire
@@ -160,7 +155,7 @@ Ces valeurs sont des scénarios pédagogiques, pas des municipalités observées
 
 Calculez les erreurs du modèle multiple et repérez les six plus grandes erreurs absolues.
 
-Calculez ensuite l'erreur quadratique moyenne.
+Calculez ensuite la racine de l’erreur quadratique moyenne (RMSE), exprimée en litres par personne et par jour.
 
 ::: {.callout-note collapse="true"}
 ### Solution
@@ -248,7 +243,6 @@ Calculez la proportion de municipalités pour lesquelles l'indice est disponible
 ### Solution
 
 ```{r}
-#| fig-alt: "Diagramme à bandes horizontal de la proportion de municipalités ayant un indice de validité disponible, par région."
 disponibilite_region <- validite |>
   group_by(region) |>
   summarise(
@@ -263,6 +257,7 @@ disponibilite_region
 ```
 
 ```{r}
+#| fig-alt: "Diagramme à bandes horizontal de la proportion de municipalités ayant un indice de validité disponible, par région."
 ggplot(
   disponibilite_region,
   aes(x = taux_disponibilite, y = reorder(region, taux_disponibilite))
@@ -357,6 +352,10 @@ Un comité veut savoir si son portrait de la validité des données couvre unifo
 ### Solution
 
 ```{r}
+moyenne_si_disponible <- function(x) {
+  if (all(is.na(x))) NA_real_ else mean(x, na.rm = TRUE)
+}
+
 resume_audit <- validite |>
   group_by(region, type_municipalite) |>
   summarise(

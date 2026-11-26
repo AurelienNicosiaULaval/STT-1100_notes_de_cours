@@ -20,9 +20,9 @@ You can open it from the class supports page and keep it nearby while working on
 
 ------------------------------------------------------------------------
 
-# GPT STT-1100: your course assistant
+# STT-1100 Companion: your course assistant
 
-The course includes a **custom GPT assistant**: [GPT STT-1100](https://chatgpt.com/g/g-682d165f32e881918633affa3fe9dfd6-gpt-stt-1100)
+The course includes a **course assistant in Microsoft Copilot**: [STT-1100 Companion](https://m365.cloud.microsoft/chat/?titleId=T_fea5f247-af25-18a7-a1db-70ab2ca99014&source=embedded-builder)
 
 > It is designed around the course objectives, modules, challenges and packages used in STT-1100, including `UlavalSSD`. You can ask course-specific questions such as:
 >
@@ -82,7 +82,7 @@ If English slows you down:
 
 - Use [**DeepL**](https://www.deepl.com/translator) to translate explanations or error messages.
 - The **Google Chrome** browser offers **automatic translation of pages**.
-- Do not hesitate to **ask GPT STT-1100 to rephrase or translate** passages.
+- Do not hesitate to **ask STT-1100 Companion to rephrase or translate** passages.
 
 The concepts remain the same from one language to another. The important thing is to understand the ideas behind the commands.
 
@@ -96,7 +96,7 @@ The concepts remain the same from one language to another. The important thing i
 2.  Have you tried searching with keywords?
 3.  Can you isolate the problem in a simple example?
 
-## Ask a good question (to [GPT STT-1100](https://chatgpt.com/g/g-682d165f32e881918633affa3fe9dfd6-gpt-stt-1100), to an assistant or on the forum)
+## Ask a good question (to [STT-1100 Companion](https://m365.cloud.microsoft/chat/?titleId=T_fea5f247-af25-18a7-a1db-70ab2ca99014&source=embedded-builder), to an assistant or on the forum)
 
 - Be specific: indicate the **minimal** code that causes the error.
 - Copy the **full error message**.
@@ -120,7 +120,7 @@ The concepts remain the same from one language to another. The important thing i
 - **Write to the course forum.**
 - **Work in pairs or small groups.**
 - **Ask your question in class or to the teaching assistant.**
-- **Use GPT STT-1100 wisely** by asking what to verify, then testing the answer yourself.
+- **Use STT-1100 Companion wisely** by asking what to verify, then testing the answer yourself.
 
 ------------------------------------------------------------------------
 

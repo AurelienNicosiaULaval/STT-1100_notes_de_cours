@@ -108,11 +108,11 @@ Base de questions et réponses utile pour des erreurs précises, à utiliser ave
 
 Les ressources internes restent le premier repère pour travailler dans le cadre de STT-1100.
 
-### GPT STT-1100
+### Compagnon STT-1100
 
 Utile pour expliquer, reformuler, déboguer ou comparer des pistes, mais toute réponse doit être testée.
 
-[Ouvrir GPT STT-1100](https://chatgpt.com/g/g-682d165f32e881918633affa3fe9dfd6-gpt-stt-1100)
+[Ouvrir le Compagnon STT-1100](https://m365.cloud.microsoft/chat/?titleId=T_fea5f247-af25-18a7-a1db-70ab2ca99014&source=embedded-builder)
 
 ### Supports de classe
 

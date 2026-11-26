@@ -10,6 +10,10 @@ These exercises are independent from the adventure and the challenge. They conso
 
 Both files come from the Quebec Ministry of Municipal Affairs and Housing dataset [Stratégie québécoise d’économie d’eau potable 2019-2025](https://www.donneesquebec.ca/recherche/dataset/sqeep-2019-2025). The data were reported by participating municipalities and approved by the Ministry. They are distributed under the CC BY 4.0 licence.
 
+``` r
+library(tidyverse)
+```
+
 ## Block A - Explore a linear relationship
 
 ### Exercise 1 - Import the data
@@ -194,7 +198,7 @@ Build two scenarios within the range of the data, then predict distributed water
 
 Calculate the multiple-model errors and identify the six largest absolute errors.
 
-Then calculate a root mean squared error.
+Then calculate the root mean squared error (RMSE), in litres per person per day.
 
 > **NOTE:**
 >
@@ -350,7 +354,7 @@ Calculate the proportion of municipalities for which the index is available, the
 >   theme_minimal()
 > ```
 >
-> ![](exercices_files/figure-html/unnamed-chunk-11-1.png)
+> ![Horizontal bar chart of the proportion of municipalities with an available validity index, by region.](exercices_files/figure-html/unnamed-chunk-11-1.png)
 >
 > Coverage differences are descriptive. They may reflect participation, measurement availability, network size or other unobserved mechanisms.
 
@@ -446,6 +450,10 @@ A committee wants to know whether its picture of data validity covers Quebec mun
 > **NOTE:**
 >
 > ``` r
+> mean_if_available <- function(x) {
+>   if (all(is.na(x))) NA_real_ else mean(x, na.rm = TRUE)
+> }
+>
 > audit_summary <- validity |>
 >   group_by(region, municipality_type) |>
 >   summarise(

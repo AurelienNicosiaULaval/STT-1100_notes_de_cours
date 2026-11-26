@@ -10,6 +10,10 @@ Ces exercices sont indépendants de l’aventure et du défi. Ils consolident la
 
 Les deux fichiers proviennent du jeu [Stratégie québécoise d’économie d’eau potable 2019-2025](https://www.donneesquebec.ca/recherche/dataset/sqeep-2019-2025) du ministère des Affaires municipales et de l’Habitation. Les données ont été déclarées par les municipalités participantes et approuvées par le Ministère. Elles sont diffusées sous licence CC BY 4.0.
 
+``` r
+library(tidyverse)
+```
+
 ## Bloc A - Explorer une relation linéaire
 
 ### Exercice 1 - Importer les données
@@ -195,7 +199,7 @@ Construisez deux scénarios situés dans la plage des données, puis prédisez l
 
 Calculez les erreurs du modèle multiple et repérez les six plus grandes erreurs absolues.
 
-Calculez ensuite l’erreur quadratique moyenne.
+Calculez ensuite la racine de l’erreur quadratique moyenne (RMSE), exprimée en litres par personne et par jour.
 
 > **NOTE:**
 >
@@ -349,7 +353,7 @@ Calculez la proportion de municipalités pour lesquelles l’indice est disponib
 >   theme_minimal()
 > ```
 >
-> ![](exercices_files/figure-html/unnamed-chunk-11-1.png)
+> ![Diagramme à bandes horizontal de la proportion de municipalités ayant un indice de validité disponible, par région.](exercices_files/figure-html/unnamed-chunk-11-1.png)
 >
 > Les écarts de couverture sont descriptifs. Ils peuvent refléter la participation, la disponibilité des mesures, la taille des réseaux ou d’autres mécanismes non observés.
 
@@ -444,6 +448,10 @@ Un comité veut savoir si son portrait de la validité des données couvre unifo
 > **NOTE:**
 >
 > ``` r
+> moyenne_si_disponible <- function(x) {
+>   if (all(is.na(x))) NA_real_ else mean(x, na.rm = TRUE)
+> }
+>
 > resume_audit <- validite |>
 >   group_by(region, type_municipalite) |>
 >   summarise(

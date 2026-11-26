@@ -23,12 +23,7 @@ These exercises are independent from the adventure and the challenge. They conso
 Both files come from the Quebec Ministry of Municipal Affairs and Housing dataset [Stratégie québécoise d'économie d'eau potable 2019-2025](https://www.donneesquebec.ca/recherche/dataset/sqeep-2019-2025){target="_blank"}. The data were reported by participating municipalities and approved by the Ministry. They are distributed under the CC BY 4.0 licence.
 
 ```{r setup}
-#| include: false
 library(tidyverse)
-
-mean_if_available <- function(x) {
-  if (all(is.na(x))) NA_real_ else mean(x, na.rm = TRUE)
-}
 ```
 
 ## Block A - Explore a linear relationship
@@ -160,7 +155,7 @@ These values are teaching scenarios, not observed municipalities. Predictions ar
 
 Calculate the multiple-model errors and identify the six largest absolute errors.
 
-Then calculate a root mean squared error.
+Then calculate the root mean squared error (RMSE), in litres per person per day.
 
 ::: {.callout-note collapse="true"}
 ### Solution
@@ -249,7 +244,6 @@ Calculate the proportion of municipalities for which the index is available, the
 ### Solution
 
 ```{r}
-#| fig-alt: "Horizontal bar chart of the proportion of municipalities with an available validity index, by region."
 availability_by_region <- validity |>
   group_by(region) |>
   summarise(
@@ -264,6 +258,7 @@ availability_by_region
 ```
 
 ```{r}
+#| fig-alt: "Horizontal bar chart of the proportion of municipalities with an available validity index, by region."
 ggplot(
   availability_by_region,
   aes(x = availability_rate, y = reorder(region, availability_rate))
@@ -358,6 +353,10 @@ A committee wants to know whether its picture of data validity covers Quebec mun
 ### Solution
 
 ```{r}
+mean_if_available <- function(x) {
+  if (all(is.na(x))) NA_real_ else mean(x, na.rm = TRUE)
+}
+
 audit_summary <- validity |>
   group_by(region, municipality_type) |>
   summarise(

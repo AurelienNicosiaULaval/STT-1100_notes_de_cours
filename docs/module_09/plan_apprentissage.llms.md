@@ -46,7 +46,7 @@ Vous devez réaliser une capsule vidéo de 180 secondes maximum. Vous choisirez 
 
 Consigne complète : [Défi 9 - Capsule vidéo](../module_09/defi.llms.md)
 
-Dépôt de départ : `STT-1100/aventure-9`
+Dans votre dépôt individuel, déposez votre capsule dans le dossier `video/` ou ajoutez un lien accessible dans `LIEN_VIDEO.md`. Dans les deux cas, fournissez une transcription ou des sous-titres.
 
 ## Exercices de consolidation
 

@@ -96,7 +96,7 @@ Two separate guides first connect the account, then show how to clone and use a 
 
 A method for phrasing a question, reading an error message and using the right help channels.
 
-[How to searchGuide for using RStudio help, documentation, the Web and GPT STT-1100.](autre_materiel/chercher-aide.llms.md) [Reference materialUseful links for help, search and frequent questions.](references.llms.md)
+[How to searchGuide for using RStudio help, documentation, the Web and STT-1100 Companion.](autre_materiel/chercher-aide.llms.md) [Reference materialUseful links for help, search and frequent questions.](references.llms.md)
 
 ### Data science roles
 
@@ -210,4 +210,4 @@ When an answer comes from AI, ask: *Which line should I test and what hypothesis
 
 A good question includes context, the instruction followed, minimal code, the error and what you already tried. Example: *Here is my goal, minimal code, full message and what I already tried.*
 
-[Open GPT STT-1100](https://chatgpt.com/g/g-682d165f32e881918633affa3fe9dfd6-gpt-stt-1100) [Search guide](autre_materiel/chercher-aide.llms.md) [Course AI rules](ia.llms.md)
+[Open the STT-1100 Companion](https://m365.cloud.microsoft/chat/?titleId=T_fea5f247-af25-18a7-a1db-70ab2ca99014&source=embedded-builder) [Search guide](autre_materiel/chercher-aide.llms.md) [Course AI rules](ia.llms.md)

@@ -36,7 +36,7 @@ Revenir au plan d'apprentissage, lire les références ciblées, puis faire le m
 
 Identifier l'erreur, réduire l'exemple, comparer avec une routine du cours, puis demander une aide ciblée.
 
-[Boîte à outilsRoutines R, Quarto, GitHub et dépannage.](boite_outils.llms.md) [IA et aideUtiliser GPT STT-1100 sans perdre le contrôle.](ia.llms.md)
+[Boîte à outilsRoutines R, Quarto, GitHub et dépannage.](boite_outils.llms.md) [IA et aideUtiliser le Compagnon STT-1100 sans perdre le contrôle.](ia.llms.md)
 
 ### Je cherche les données
 
@@ -122,7 +122,7 @@ Aide-mémoire, présentations, guides pratiques et matériel complémentaire.
 
 Partir d'une tentative, demander une rétroaction liée aux critères, corriger et tester, puis refaire sans aide. Une démarche sans IA et une fiche de suivi sont aussi disponibles.
 
-[Adapter une demande de rétroaction](ia.llms.md#feedback-prompts) [Ouvrir IA et aide](ia.llms.md) [Ouvrir GPT STT-1100](https://chatgpt.com/g/g-682d165f32e881918633affa3fe9dfd6-gpt-stt-1100)
+[Adapter une demande de rétroaction](ia.llms.md#feedback-prompts) [Ouvrir IA et aide](ia.llms.md) [Ouvrir le Compagnon STT-1100](https://m365.cloud.microsoft/chat/?titleId=T_fea5f247-af25-18a7-a1db-70ab2ca99014&source=embedded-builder)
 
 ### Boîte à outils
 

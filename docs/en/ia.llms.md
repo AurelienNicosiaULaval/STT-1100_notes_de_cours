@@ -4,7 +4,7 @@ Responsible Help
 
 AI can help you understand, debug, revise and test an idea. It does not replace your judgment: in STT-1100, what matters is your ability to verify, explain and take responsibility for the choices in your deliverables.
 
-[Open STT-1100 GPT](https://chatgpt.com/g/g-682d165f32e881918633affa3fe9dfd6-gpt-stt-1100) [Challenges](defis.llms.md) [Project](projet_session/index.llms.md) [Toolkit](boite_outils.llms.md)
+[Open the STT-1100 Companion](https://m365.cloud.microsoft/chat/?titleId=T_fea5f247-af25-18a7-a1db-70ab2ca99014&source=embedded-builder) [Challenges](defis.llms.md) [Project](projet_session/index.llms.md) [Toolkit](boite_outils.llms.md)
 
 1
 
@@ -38,7 +38,7 @@ Submitting code, text, sources or interpretations that you do not understand or 
 
 ## Choose the help you need
 
-Simply describe your need, the activity and what you have already tried. No special command is required. Provide the relevant instructions rather than assuming the GPT knows them.
+Simply describe your need, the activity and what you have already tried. No special command is required. Provide the relevant instructions rather than assuming the companion knows them.
 
 ### Sources and instructions
 
@@ -234,17 +234,17 @@ Present your attempt, the specific obstacle and the test already performed.
 
 ## Which source is authoritative?
 
-The GPT cannot access Brio. For course-specific information, it must follow this hierarchy and never fill a gap with a guess.
+The companion cannot access Brio. For course-specific information, it must follow this hierarchy and never fill a gap with a guess.
 
 1.  Brio for dates, deadlines, weights, administrative requirements and authorized tools.
 2.  An official instruction from the teaching team.
 3.  The specific page for the assessment concerned.
 4.  The AI page, followed by the other official pages of the course site.
-5.  The GPT knowledge snapshot, its general knowledge and cited external sources.
+5.  The companion knowledge snapshot, its general knowledge and cited external sources.
 
 ### Information unavailable
 
-If the answer cannot be verified, the GPT must say exactly: “I do not know.”
+If the answer cannot be verified, the companion must say exactly: “I do not know.”
 
 ### Conflicting sources
 
@@ -252,7 +252,7 @@ Brio and official teaching-team instructions take precedence. If the conflict re
 
 ### Contextualized knowledge
 
-The GPT files are a snapshot. For a current requirement, always check Brio and the relevant official page.
+The companion files are a snapshot. For a current requirement, always check Brio and the relevant official page.
 
 ## Disclosing Help Received
 
@@ -260,7 +260,7 @@ When AI influences an important part of an evaluated deliverable, add a short an
 
 ### Tool Used
 
-Name the tool or GPT used, for example STT-1100 GPT.
+Name the tool used, for example STT-1100 Companion.
 
 ### Purpose of Help
 

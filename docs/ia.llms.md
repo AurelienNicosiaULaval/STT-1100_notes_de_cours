@@ -4,7 +4,7 @@ Aide responsable
 
 L'IA peut aider à comprendre, déboguer, reformuler et tester une idée. Elle ne remplace pas votre jugement: dans STT-1100, ce qui compte est votre capacité à vérifier, expliquer et assumer les choix présents dans vos livrables.
 
-[Ouvrir GPT STT-1100](https://chatgpt.com/g/g-682d165f32e881918633affa3fe9dfd6-gpt-stt-1100) [Défis](defis.llms.md) [Projet](projet_session/index.llms.md) [Boîte à outils](boite_outils.llms.md)
+[Ouvrir le Compagnon STT-1100](https://m365.cloud.microsoft/chat/?titleId=T_fea5f247-af25-18a7-a1db-70ab2ca99014&source=embedded-builder) [Défis](defis.llms.md) [Projet](projet_session/index.llms.md) [Boîte à outils](boite_outils.llms.md)
 
 1
 
@@ -38,7 +38,7 @@ Remettre du code, du texte, des sources ou une interprétation que vous ne compr
 
 ## Choisir l'aide dont vous avez besoin
 
-Décrivez simplement votre besoin, l'activité et ce que vous avez déjà essayé. Aucune commande particulière n'est nécessaire. Joignez la consigne pertinente plutôt que de supposer que le GPT la connaît.
+Décrivez simplement votre besoin, l'activité et ce que vous avez déjà essayé. Aucune commande particulière n'est nécessaire. Joignez la consigne pertinente plutôt que de supposer que le compagnon la connaît.
 
 ### Sources et consignes
 
@@ -234,17 +234,17 @@ Présentez votre tentative, le point précis qui bloque et le test déjà effect
 
 ## Quelle source fait foi?
 
-Le GPT n'a pas accès à Brio. Pour une information propre au cours, il doit respecter cette hiérarchie et ne jamais compléter une information manquante par une supposition.
+Le compagnon n'a pas accès à Brio. Pour une information propre au cours, il doit respecter cette hiérarchie et ne jamais compléter une information manquante par une supposition.
 
 1.  Brio pour les dates, remises, pondérations, modalités administratives et outils autorisés.
 2.  Une consigne officielle donnée par l'équipe enseignante.
 3.  La page particulière de l'évaluation concernée.
 4.  La page IA, puis les autres pages officielles du site du cours.
-5.  L'instantané de connaissances du GPT, ses connaissances générales et les sources externes citées.
+5.  L'instantané de connaissances du compagnon, ses connaissances générales et les sources externes citées.
 
 ### Information introuvable
 
-Si la réponse ne peut pas être vérifiée, le GPT doit répondre exactement: « Je ne sais pas. »
+Si la réponse ne peut pas être vérifiée, le compagnon doit répondre exactement: « Je ne sais pas. »
 
 ### Sources en contradiction
 
@@ -252,7 +252,7 @@ Brio et les instructions officielles de l'équipe enseignante prévalent. Si le 
 
 ### Connaissances mises en contexte
 
-Les fichiers du GPT constituent un instantané. Pour une modalité courante, vérifiez toujours Brio et la page officielle concernée.
+Les fichiers du compagnon constituent un instantané. Pour une modalité courante, vérifiez toujours Brio et la page officielle concernée.
 
 ## Déclarer l'aide reçue
 
@@ -260,7 +260,7 @@ Quand l'IA influence une partie importante d'un livrable évalué, ajoutez une d
 
 ### Outil utilisé
 
-Nommer l'outil ou le GPT utilisé, par exemple GPT STT-1100.
+Nommer l'outil utilisé, par exemple le Compagnon STT-1100.
 
 ### But de l'aide
 

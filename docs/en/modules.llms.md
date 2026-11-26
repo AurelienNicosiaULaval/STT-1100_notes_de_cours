@@ -114,7 +114,7 @@ At the end of the module, open the “AI feedback” card, choose a precise exce
 
 ### I am technically stuck
 
-Use the toolkit, class supports and [AI page](ia.llms.md) to reduce the problem. In [GPT STT-1100](https://chatgpt.com/g/g-682d165f32e881918633affa3fe9dfd6-gpt-stt-1100), ask: *Here is the full error message, my minimal code and what I expected. What is the most likely cause and what simple test should I run?*
+Use the toolkit, class supports and [AI page](ia.llms.md) to reduce the problem. In [STT-1100 Companion](https://m365.cloud.microsoft/chat/?titleId=T_fea5f247-af25-18a7-a1db-70ab2ca99014&source=embedded-builder), ask: *Here is the full error message, my minimal code and what I expected. What is the most likely cause and what simple test should I run?*
 
 ### I need the general order
 

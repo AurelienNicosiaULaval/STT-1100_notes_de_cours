@@ -108,11 +108,11 @@ Question and answer archive useful for precise errors, to use with critical judg
 
 Internal resources remain the first reference point for working within STT-1100.
 
-### GPT STT-1100
+### STT-1100 Companion
 
 Useful for explaining, rephrasing, debugging or comparing ideas, but every answer must be tested.
 
-[Open GPT STT-1100](https://chatgpt.com/g/g-682d165f32e881918633affa3fe9dfd6-gpt-stt-1100)
+[Open the STT-1100 Companion](https://m365.cloud.microsoft/chat/?titleId=T_fea5f247-af25-18a7-a1db-70ab2ca99014&source=embedded-builder)
 
 ### Class supports
 

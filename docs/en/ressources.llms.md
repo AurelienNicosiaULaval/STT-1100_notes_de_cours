@@ -36,7 +36,7 @@ Return to the learning plan, read the targeted references, then complete the for
 
 Identify the error, reduce the example, compare with a course routine, then ask for targeted help.
 
-[ToolkitR, Quarto, GitHub and troubleshooting routines.](boite_outils.llms.md) [AI and helpUse STT-1100 GPT while staying in control.](ia.llms.md)
+[ToolkitR, Quarto, GitHub and troubleshooting routines.](boite_outils.llms.md) [AI and helpUse STT-1100 Companion while staying in control.](ia.llms.md)
 
 ### I am looking for data
 
@@ -122,7 +122,7 @@ Cheat sheets, presentations, practical guides and complementary material.
 
 Start with an attempt, request feedback tied to criteria, revise and test, then repeat without help. A process without AI and a tracking worksheet are also available.
 
-[Adapt a feedback request](ia.llms.md#feedback-prompts) [Open AI help](ia.llms.md) [Open GPT STT-1100](https://chatgpt.com/g/g-682d165f32e881918633affa3fe9dfd6-gpt-stt-1100)
+[Adapt a feedback request](ia.llms.md#feedback-prompts) [Open AI help](ia.llms.md) [Open the STT-1100 Companion](https://m365.cloud.microsoft/chat/?titleId=T_fea5f247-af25-18a7-a1db-70ab2ca99014&source=embedded-builder)
 
 ### Toolkit
 

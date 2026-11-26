@@ -96,7 +96,7 @@ Deux guides distincts permettent d'abord de connecter le compte, puis de cloner 
 
 Une méthode pour formuler une question, lire un message d'erreur et utiliser les bons espaces d'aide.
 
-[Où et comment chercherGuide pour chercher dans RStudio, sur le Web, dans la documentation et avec GPT STT-1100.](autre_materiel/chercher-aide.llms.md) [Matériel de référenceLiens utiles pour l'aide, la recherche et les questions fréquentes.](references.llms.md)
+[Où et comment chercherGuide pour chercher dans RStudio, sur le Web, dans la documentation et avec le Compagnon STT-1100.](autre_materiel/chercher-aide.llms.md) [Matériel de référenceLiens utiles pour l'aide, la recherche et les questions fréquentes.](references.llms.md)
 
 ### Rôles en science des données
 
@@ -210,4 +210,4 @@ Quand une réponse vient de l'IA, demandez: *Quelle ligne dois-je tester et quel
 
 Une bonne question contient le contexte, la consigne suivie, le code minimal, l'erreur et l'essai déjà fait. Exemple: *Voici mon objectif, mon code minimal, le message complet et ce que j'ai déjà essayé.*
 
-[Ouvrir GPT STT-1100](https://chatgpt.com/g/g-682d165f32e881918633affa3fe9dfd6-gpt-stt-1100) [Guide pour chercher](autre_materiel/chercher-aide.llms.md) [Règles IA du cours](ia.llms.md)
+[Ouvrir le Compagnon STT-1100](https://m365.cloud.microsoft/chat/?titleId=T_fea5f247-af25-18a7-a1db-70ab2ca99014&source=embedded-builder) [Guide pour chercher](autre_materiel/chercher-aide.llms.md) [Règles IA du cours](ia.llms.md)

@@ -6,7 +6,7 @@ STT-1100 Introduction to Data Science
 
 In adventure 9, you built a simple predictive model and examined a fictitious dataset where admission rates vary across groups. The challenge is to communicate one analysis clearly in a video capsule.
 
-Use the GitHub repository created from the `STT-1100/aventure-9` template.
+Use the individual GitHub repository provided to you for this module.
 
 ## Topic Choice
 
@@ -30,13 +30,7 @@ Option B: descriptive bias
 
 Submit a video capsule of 180 seconds maximum.
 
-The repository must contain either:
-
-- a video file in the `video/` folder;
-- or a `LIEN_VIDEO.md` file containing an accessible link to the capsule, if the file is too large for GitHub.
-- a short transcript or captions synchronized with the capsule.
-
-Your repository must also contain the datasets provided in the template.
+In your individual repository, place your video in `video/` or add an accessible link in `LIEN_VIDEO.md`. In both cases, include a transcript or captions. Keep the supplied datasets in your repository.
 
 ## Expected Structure
 

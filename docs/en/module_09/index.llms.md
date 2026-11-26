@@ -120,7 +120,7 @@ The capsule must include:
 
 - a conclusion with at least one recommendation.
 
-The full instructions are available in the [Challenge 9](defi.llms.md) page. The starter repository is `STT-1100/aventure-9`.
+The full instructions are available in the [Challenge 9](defi.llms.md) page. In your individual repository, place your video in `video/` or add an accessible link in `LIEN_VIDEO.md`. In both cases, include a transcript or captions.
 
 4 Exercises Revisit variables, predictions and model limits. [Exercises](exercices.llms.md) Open cardCollapse
 

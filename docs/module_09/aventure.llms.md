@@ -58,6 +58,8 @@ Michel vous remet le fichier `ecoles_primaires_qc.csv`. Il contient des informat
 Commencez par charger les données et inspecter leur structure.
 
 ``` r
+library(tidyverse)
+
 df_ecoles <- read_csv("ecoles_primaires_qc.csv")
 
 glimpse(df_ecoles)
@@ -238,7 +240,7 @@ df_eleves |>
 
 Le défi associé à cette aventure est décrit dans la page [Défi 9 - Capsule vidéo](../module_09/defi.llms.md).
 
-Vous devrez produire une capsule vidéo de 180 secondes maximum. Vous pouvez présenter soit votre modèle prédictif de la Mission 1, soit votre analyse de biais de la Mission 2. Le dépôt de départ est le template GitHub `STT-1100/aventure-9`.
+Vous devrez produire une capsule vidéo de 180 secondes maximum. Vous pouvez présenter soit votre modèle prédictif de la Mission 1, soit votre analyse de biais de la Mission 2. Utilisez le dépôt individuel que vous recevez pour ce module.
 
 Travail réalisé
 

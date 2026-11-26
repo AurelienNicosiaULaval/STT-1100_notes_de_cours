@@ -49,7 +49,7 @@ Ajustez le modèle fourni, comparez quelques valeurs observées et prédites, ex
 
 ### Capsule accessible
 
-Préparez un plan de 180 secondes, un visuel lisible et un court transcript ou des sous-titres. La capsule doit pouvoir être comprise sans dépendre uniquement de l’audio.
+Préparez un plan de 180 secondes, un visuel lisible et une courte transcription ou des sous-titres. La capsule doit pouvoir être comprise sans dépendre uniquement de l’audio.
 
 ### Si vous bloquez
 
@@ -120,7 +120,7 @@ La capsule doit inclure :
 
 - une conclusion avec au moins une recommandation.
 
-La consigne complète est disponible dans la page [Défi 9](defi.llms.md). Le dépôt de départ est `STT-1100/aventure-9`.
+La consigne complète est disponible dans la page [Défi 9](defi.llms.md). Dans votre dépôt individuel, déposez votre capsule dans le dossier `video/` ou ajoutez un lien accessible dans `LIEN_VIDEO.md`. Dans les deux cas, fournissez une transcription ou des sous-titres.
 
 4 Exercices Reprendre variables, prédictions et limites du modèle. [Exercices](exercices.llms.md) Ouvrir la carteRéduire
 
