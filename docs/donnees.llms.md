@@ -1362,8 +1362,8 @@ Fichier CSV sur des écoles primaires du Québec.
 | Observations | 1 963 |
 | Variables | 11 |
 | Utilisation | Relier des indicateurs scolaires à des questions descriptives, prédire l’IMSE et discuter les limites liées aux données manquantes. |
-| Source | Portail Données Québec, indices de défavorisation. |
-| Licence | Voir les conditions du portail Données Québec. |
+| Source | Ministère de l’Éducation du Québec. [Indices de défavorisation des écoles primaires, 2025-2026](https://www.donneesquebec.ca/recherche/dataset/indices-de-defavorisation/resource/6c5d4a5d-ba3b-40a6-b570-916f43ab622c) (Données Québec). [Définition des 11 variables](https://www.donneesquebec.ca/recherche/dataset/004de02c-19f1-4da0-9af8-33f893e41972/resource/201c1827-8425-44fe-9b7d-f716d8bf4934/download/26-105-09_guide-utilis_-donnees-ouvertes-defav_w1.pdf#page=8) (PDF, p. 4 et 5). |
+| Licence | CC BY 4.0. |
 
 #### Aperçu
 

@@ -1362,8 +1362,8 @@ CSV file about primary schools in Quebec.
 | Observations | 1,963 |
 | Variables | 11 |
 | Course use | Connect school indicators to descriptive questions, predict IMSE and discuss limits linked to missing data. |
-| Source | Données Québec portal, disadvantage indices. |
-| License | See the Données Québec portal terms. |
+| Source | Québec Ministry of Education. [Deprivation indices for primary schools, 2025-2026](https://www.donneesquebec.ca/recherche/dataset/indices-de-defavorisation/resource/6c5d4a5d-ba3b-40a6-b570-916f43ab622c) (Données Québec). [Definitions of the 11 variables](https://www.donneesquebec.ca/recherche/dataset/004de02c-19f1-4da0-9af8-33f893e41972/resource/201c1827-8425-44fe-9b7d-f716d8bf4934/download/26-105-09_guide-utilis_-donnees-ouvertes-defav_w1.pdf#page=8) (PDF in French, pp. 4 and 5). |
+| License | CC BY 4.0. |
 
 #### Preview
 
