@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Challenge 10 — Feedback dashboard – STT-1100 Introduction to Data Science</title>
+<title>Challenge 10 - Course survey dashboard – STT-1100 Introduction to Data Science</title>
 <style>
 
 code{white-space: pre-wrap;}
@@ -5895,17 +5895,11 @@ display: block !important;
     <h2 id="toc-title">Challenge plan</h2>
 
   <ul>
-  <li><a href="#mission" id="toc-mission" class="nav-link active" data-scroll-target="#mission">Mission</a></li>
-  <li><a href="#starter-repository" id="toc-starter-repository" class="nav-link" data-scroll-target="#starter-repository">Starter repository</a></li>
-  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
-  <li><a href="#expected-dashboard" id="toc-expected-dashboard" class="nav-link" data-scroll-target="#expected-dashboard">Expected dashboard</a>
-  <ul class="collapse">
-  <li><a href="#minimum-core-to-make-work-first" id="toc-minimum-core-to-make-work-first" class="nav-link" data-scroll-target="#minimum-core-to-make-work-first">Minimum core to make work first</a></li>
-  <li><a href="#elements-to-add-after-the-core" id="toc-elements-to-add-after-the-core" class="nav-link" data-scroll-target="#elements-to-add-after-the-core">Elements to add after the core</a></li>
-  </ul></li>
-  <li><a href="#confidentiality" id="toc-confidentiality" class="nav-link" data-scroll-target="#confidentiality">Confidentiality</a></li>
-  <li><a href="#deliverables" id="toc-deliverables" class="nav-link" data-scroll-target="#deliverables">Deliverables</a></li>
-  <li><a href="#evaluation-grid" id="toc-evaluation-grid" class="nav-link" data-scroll-target="#evaluation-grid">Evaluation grid</a></li>
+  <li><a href="#anne-sophies-question" id="toc-anne-sophies-question" class="nav-link active" data-scroll-target="#anne-sophies-question">Anne-Sophie’s question</a></li>
+  <li><a href="#getting-started" id="toc-getting-started" class="nav-link" data-scroll-target="#getting-started">Getting started</a></li>
+  <li><a href="#what-to-do" id="toc-what-to-do" class="nav-link" data-scroll-target="#what-to-do">What to do</a></li>
+  <li><a href="#submission" id="toc-submission" class="nav-link" data-scroll-target="#submission">Submission</a></li>
+  <li><a href="#grille" id="toc-grille" class="nav-link" data-scroll-target="#grille">Grading rubric</a></li>
   </ul>
 </nav>
     </div>
@@ -5914,7 +5908,7 @@ display: block !important;
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Challenge 10 — Feedback dashboard</h1>
+<h1 class="title">Challenge 10 - Course survey dashboard</h1>
 <p class="subtitle lead">STT-1100 • Introduction to Data Science</p>
 </div>
 
@@ -5932,131 +5926,107 @@ display: block !important;
 </header>
 
 
-<section id="mission" class="level2">
-<h2 class="anchored" data-anchor-id="mission">Mission</h2>
-<p>Build an interactive dashboard from the fictitious file supplied in the repository. Real feedback may be used only when the instructor provides it in anonymized form and explicitly confirms its permitted use in this challenge.</p>
-<p>The working file is <code>data/sentiments_cours.csv</code>. By default, use the non-real example version supplied in the repository. Do not copy real comments into your repository, even when they appear anonymous.</p>
+<p><strong>Individual assignment · 3% of your final grade</strong></p>
+<p>Submit your work in your private GitHub repository by <strong>Sunday, December 13, 2026 at 11:55 p.m.</strong> Québec time. <a href="https://www.brioeducation.ca/sites/ptmndbs905/evaluations/ptmndbs905-ohpkqle196/a-propos">View the assignment in Brio</a></p>
+<section id="anne-sophies-question" class="level2">
+<h2 class="anchored" data-anchor-id="anne-sophies-question">Anne-Sophie’s question</h2>
+<blockquote class="blockquote">
+<p>If you could change one thing about the course next year, what would you suggest? What makes you think it would help?</p>
+</blockquote>
+<p>Build on the dashboard you started in <a href="../module_10/aventure.html">Adventure 10</a>. Anne-Sophie should be able to explore a module, compare it with other modules and understand your recommendation.</p>
 </section>
-<section id="starter-repository" class="level2">
-<h2 class="anchored" data-anchor-id="starter-repository">Starter repository</h2>
-<p>The starter repository is:</p>
-<p><code>STT-1100/aventure-10</code></p>
-<p>The template to modify is:</p>
-<p><code>modele_dashboard.Rmd</code></p>
-<p>The course primarily uses Quarto. This template retains the <code>Rmd</code> format because the requested dashboard relies on <code>flexdashboard</code>; modify and render it in that format for this specific challenge.</p>
+<section id="getting-started" class="level2">
+<h2 class="anchored" data-anchor-id="getting-started">Getting started</h2>
+<p>Open <code>aventure-10.Rproj</code> in your individual repository, then open <code>modele_dashboard.Rmd</code>. Click <strong>Run Document</strong>. The template loads the 172 anonymized questionnaires from fall 2025 and fall 2026 in <code>data/sentiments_cours.csv</code>. The file <code>data/README.md</code> describes the 13 questions.</p>
+<p>The <strong>two additional charts</strong> are the ones from Step 4 of the adventure. If you already created them, use them here.</p>
 </section>
-<section id="data" class="level2">
-<h2 class="anchored" data-anchor-id="data">Data</h2>
-<p>The final dashboard must be designed to work with a <code>data/sentiments_cours.csv</code> file containing at least the following variables. The column names are kept in French to match the R template.</p>
-<ul>
-<li><code>id</code>: anonymous identifier;</li>
-<li><code>semaine</code>: week or module number;</li>
-<li><code>commentaire</code>: free text to analyze;</li>
-<li><code>difficulte</code>: perceived difficulty level;</li>
-<li><code>engagement</code>: engagement level;</li>
-<li><code>plaisir</code>: enjoyment level.</li>
+<section id="what-to-do" class="level2">
+<h2 class="anchored" data-anchor-id="what-to-do">What to do</h2>
+<ol type="1">
+<li><strong>Prepare the comments.</strong> Describe which texts you use and how you split them into words. Check how you handle blanks, apostrophes and common words. Illustrate one cleaning decision with an invented sentence.</li>
+<li><strong>Adapt the French lexicon.</strong> Add words that fit the course. Compute a sentiment score for each module and explain one limitation of your method. Report how many questionnaires contain at least one match.</li>
+<li><strong>Explore the vocabulary.</strong> Use TF-IDF or a word cloud. What do you notice across modules? Explain what the word sizes or bar lengths represent.</li>
+<li><strong>Analyze the three ratings out of five.</strong> Compare module means for clarity (<code>clarte_contenu</code>), realistic objectives (<code>objectifs_realistes</code>) and progress during the adventure (<code>progression_aventure</code>). Each questionnaire should count once in each mean.</li>
+<li><strong>Add at least two charts.</strong> Use one to relate the sentiment score to one of the three ratings. Choose the second based on your question. Adapt at least one interactive filter and check that the displayed results reflect the selection.</li>
+<li><strong>Answer Anne-Sophie.</strong> In a few sentences, identify a module, suggest a change and explain which findings support it. What limits your confidence in that recommendation?</li>
+</ol>
+<p>The question on challenge difficulty (<code>difficulte_defi</code>) has three possible answers. If you use this question, compare counts or proportions for each category.</p>
+</section>
+<section id="submission" class="level2">
+<h2 class="anchored" data-anchor-id="submission">Submission</h2>
+<p>Keep the survey file in your private repository. Present aggregate results in tables, charts or summaries without quoting comments. If you use an AI tool for help, use invented sentences and follow the <a href="../ia.html">course guidelines</a>.</p>
+<p><strong>Commit</strong> and <strong>push</strong> <code>modele_dashboard.Rmd</code> and <code>README.md</code> to GitHub. Then check the following.</p>
+<ul class="task-list">
+<li><label><input type="checkbox"><code>modele_dashboard.Rmd</code> runs with <strong>Run Document</strong> in a fresh R session.</label></li>
+<li><label><input type="checkbox">The filters work when you select one session, one module or no modules.</label></li>
+<li><label><input type="checkbox"><code>README.md</code> explains how to start the dashboard and which packages to install.</label></li>
+<li><label><input type="checkbox">Your individual repository contains your latest changes and the original supporting files.</label></li>
 </ul>
-<p>If you use a recoded or derived variable, state that clearly in the dashboard.</p>
+<p>Run the dashboard locally with Shiny and keep it private. No HTML submission is required.</p>
 </section>
-<section id="expected-dashboard" class="level2">
-<h2 class="anchored" data-anchor-id="expected-dashboard">Expected dashboard</h2>
-<section id="minimum-core-to-make-work-first" class="level3">
-<h3 class="anchored" data-anchor-id="minimum-core-to-make-work-first">Minimum core to make work first</h3>
-<ul>
-<li>open the template locally without an error;</li>
-<li>add at least one interactive filter;</li>
-<li>produce one readable chart;</li>
-<li>write a short conclusion linked to that chart.</li>
-</ul>
-</section>
-<section id="elements-to-add-after-the-core" class="level3">
-<h3 class="anchored" data-anchor-id="elements-to-add-after-the-core">Elements to add after the core</h3>
-<p>Your dashboard must:</p>
-<ul>
-<li>display a sentiment score by week;</li>
-<li>identify distinctive words using TF-IDF or produce a word cloud;</li>
-<li>analyze the numerical variables <code>plaisir</code>, <code>engagement</code>, and <code>difficulte</code>;</li>
-<li>include at least one interactive filter;</li>
-<li>present a short summary of the main observations;</li>
-<li>be personalized without reducing readability.</li>
-</ul>
-</section>
-</section>
-<section id="confidentiality" class="level2">
-<h2 class="anchored" data-anchor-id="confidentiality">Confidentiality</h2>
-<p>Student feedback must remain anonymous. Do not publish comments that could identify a person. By default, fictitious data are the only data to place in GitHub.</p>
-<p>If the instructor exceptionally authorizes a real file, use only the supplied version, keep the minimum required for the dashboard, do not republish it and follow the retention instructions given in class.</p>
-</section>
-<section id="deliverables" class="level2">
-<h2 class="anchored" data-anchor-id="deliverables">Deliverables</h2>
-<p>Your GitHub repository must contain:</p>
-<ul>
-<li>the modified <code>modele_dashboard.Rmd</code> file;</li>
-<li>the final HTML output or the instructions needed to run the dashboard locally;</li>
-<li>the fictitious data needed for rendering, with no real feedback;</li>
-<li>a short <code>README.md</code> explaining how to open the dashboard locally and, if requested, how to deploy it.</li>
-</ul>
-<p>The minimal deliverable is a reproducible dashboard that works locally. Public deployment or sharing an external link is required only if that instruction is given in class.</p>
-</section>
-<section id="evaluation-grid" class="level2">
-<h2 class="anchored" data-anchor-id="evaluation-grid">Evaluation grid</h2>
+<section id="grille" class="level2">
+<h2 class="anchored" data-anchor-id="grille">Grading rubric</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 28%">
-<col style="width: 57%">
-<col style="width: 13%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Criterion</th>
-<th>Description</th>
-<th>Points</th>
+<th style="text-align: left;">Criterion</th>
+<th style="text-align: left;">What will be assessed</th>
+<th style="text-align: right;">Points</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Text cleaning</td>
-<td>Text transformed, tokenized, stopwords removed, missing values handled</td>
-<td>/10</td>
+<td style="text-align: left;">Text cleaning</td>
+<td style="text-align: left;">You justify tokenization, word removal and how you handle missing values.</td>
+<td style="text-align: right;">10</td>
 </tr>
 <tr class="even">
-<td>Lexicon and sentiment score</td>
-<td>Clear French lexicon, correct weekly application, limits explained</td>
-<td>/15</td>
+<td style="text-align: left;">Lexicon and sentiment score</td>
+<td style="text-align: left;">The lexicon fits the course. You explain the score by module, coverage and limitations.</td>
+<td style="text-align: right;">15</td>
 </tr>
 <tr class="odd">
-<td>TF-IDF or word cloud</td>
-<td>Clear analysis of distinctive words, readable visualization</td>
-<td>/15</td>
+<td style="text-align: left;">TF-IDF or word cloud</td>
+<td style="text-align: left;">The visualization is legible and you interpret the vocabulary comparison correctly.</td>
+<td style="text-align: right;">15</td>
 </tr>
 <tr class="even">
-<td>Numerical variables</td>
-<td>Trends or averages well explored for <code>plaisir</code>, <code>engagement</code>, <code>difficulte</code></td>
-<td>/15</td>
+<td style="text-align: left;">Numerical variables</td>
+<td style="text-align: left;">The three means are correct and you discuss differences across modules.</td>
+<td style="text-align: right;">15</td>
 </tr>
 <tr class="odd">
-<td>Visualizations</td>
-<td>Relevant, readable and well-titled charts</td>
-<td>/15</td>
+<td style="text-align: left;">Charts</td>
+<td style="text-align: left;">Your two new charts are legible and clearly titled. One relates sentiment to a rating out of five.</td>
+<td style="text-align: right;">15</td>
 </tr>
 <tr class="even">
-<td>Interactivity</td>
-<td>Useful Shiny filters or components for exploring the data</td>
-<td>/15</td>
+<td style="text-align: left;">Interactivity</td>
+<td style="text-align: left;">You adapt at least one filter. Charts and response counts reflect the selection.</td>
+<td style="text-align: right;">15</td>
 </tr>
 <tr class="odd">
-<td>Personalization</td>
-<td>Adaptation of the template, coherent visual choices, useful summary</td>
-<td>/10</td>
+<td style="text-align: left;">Customization and interpretation</td>
+<td style="text-align: left;">The layout is easy to read. Your recommendation follows from the results and acknowledges their limitations.</td>
+<td style="text-align: right;">10</td>
 </tr>
 <tr class="even">
-<td>Accessibility and sharing</td>
-<td>Dashboard works locally, filters and charts are readable, with a valid link only if deployment is requested</td>
-<td>/5</td>
+<td style="text-align: left;">Access to the dashboard</td>
+<td style="text-align: left;">The <code>README.md</code> instructions let the reader run the dashboard locally with the files in the private repository.</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;"><strong>100</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Total: /100</p>
 
 
 </section>

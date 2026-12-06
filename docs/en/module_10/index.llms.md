@@ -6,7 +6,7 @@ Communicate an analysis with text, tables and reader-oriented outputs.
 
 Main threadText, sentiment and dashboard
 
-DataComments and working corpora
+Data172 questionnaires from 2025 and 2026
 
 ChallengeLocal interactive dashboard
 
@@ -34,31 +34,31 @@ At the end of this module, you should be able to:
 
 - Clean and analyze textual data.
 - Build a simple sentiment lexicon in French.
-- Visualize lexical and emotional trends over time.
+- Compare vocabulary and sentiment scores across the nine modules.
 - Use TF-IDF to identify distinctive words.
 - Create an interactive dashboard with `flexdashboard` and `shiny`.
 
 ## Prepare for the module
 
-### Prerequisites
+### Getting started
 
-Revisit model limits from Module 9, basic text transformations and privacy principles from Module 7. The template is in `Rmd` because the requested dashboard uses `flexdashboard`; the rest of the course remains in Quarto.
+Clone your individual private repository. In RStudio, open `aventure-10.Rproj`, then `modele_dashboard.Rmd`. Click **Run Document** to start the Shiny dashboard.
 
-### Minimum route
+### Course surveys
 
-Start with the supplied fictitious data. Make the template work locally, add one filter, one chart and a short conclusion. Text analysis supports the dashboard: it does not replace the deliverable.
+The template loads the fall 2025 and fall 2026 surveys. Keep all nine modules selected and change the session filter. The count should change from 172 questionnaires to 82 for 2025 or 90 for 2026.
 
-### Extensions after the minimum
+### Anne-Sophie’s question
 
-Then add sentiment, TF-IDF and numerical variables, followed only by more ambitious options such as a word cloud, `plotly` or advanced customization.
+Which module would you revise next year? Support your recommendation with the comments and the ratings for clarity, realistic objectives and progress.
 
-### Course feedback
+### Privacy
 
-Use real feedback only when the instructor confirms it. Remove identifying information, keep the minimum anonymized version and never share the data or a public link without explicit permission.
+Keep the surveys and dashboard in your private repository. Present aggregate results. Use invented sentences if you ask an AI tool for help.
 
 ## Learning Plan
 
-The cards follow the five steps of the learning plan: readings, adventure, challenge, exercises and feedback with or without AI. Open the cards to see the expected action and useful link. Feedback revisits work you have already completed; it does not require an additional submission.
+Start with the readings and the adventure. Continue in the same repository for the challenge. The exercises and feedback help you check your work without an additional submission.
 
 1 Readings Prepare text, dashboards and interactive communication. In this card Open cardCollapse
 
@@ -84,31 +84,23 @@ To prepare, check out the following resources:
 
 After the readings, check the key ideas with the [module 10 formative mini-test](mini_test.llms.md).
 
-2 Adventure Turn texts into shareable visual results. [Adventure](aventure.llms.md) Open cardCollapse
+2 Adventure Explore survey responses from nine modules. [Adventure](aventure.llms.md) Open cardCollapse
 
-Goal Move from reading to guided practice.
+In [Adventure 10](aventure.llms.md), try cleaning text and scoring sentiment on invented sentences. Find these steps in the template and use the filters to compare modules.
 
-Resource [Adventure page](aventure.llms.md)
+If the score is zero, how can you tell whether any words matched the lexicon?
 
-Action Follow the instructions, run the code and keep important outputs.
+3 Challenge Use the surveys to recommend a change to the course. [Challenge](defi.llms.md) Open cardCollapse
 
-Result A first work object that you can explain.
+### Challenge 10 - Course survey dashboard
 
-Pause after each important result and state what it shows.
+**Individual assignment · 3% · Due December 13, 2026 at 11:55 p.m. Québec time.**
 
-3 Challenge Open locally or share a coherent final dashboard. [Challenge](defi.llms.md) Open cardCollapse
+- Expand the lexicon and compare sentiment scores, vocabulary and the three ratings out of five across modules.
+- Adapt at least one filter and add at least two charts. One must compare the sentiment score with one of the three ratings.
+- Recommend a change to Anne-Sophie and explain the limitations of your analysis.
 
-### Challenge - Local or shared dashboard
-
-You need to build an interactive dashboard from the template provided. This dashboard must:
-
-- Display a sentiment score per week;
-- Identify distinctive words (TF-IDF) or a word cloud;
-- Analyze numerical variables (`plaisir`, `engagement`, `difficulte`);
-- Be personalized (filtering, colors, summary);
-- Work locally; be deployed or shared only if that instruction is given in class.
-
-The complete instructions are available on the [Challenge 10](defi.llms.md) page. The starter repository is `STT-1100/aventure-10`. Local functionality is the minimum expectation; deployment depends on the instructions given in class.
+Submit the dashboard in your private repository. It must run locally in RStudio. See the [Challenge 10 instructions](defi.llms.md) and the [grading rubric](defi.llms.md#grille).
 
 4 Exercises Consolidate tokens, sentiment, TF-IDF and dashboard summaries. [Exercises](exercices.llms.md) Open cardCollapse
 
@@ -126,7 +118,7 @@ After an initial attempt, choose one improvement related to text cleaning, the s
 
 A request tailored to module 10
 
-> I am working on text cleaning, the sentiment lexicon and dashboard filters. Here are the instructions, relevant criteria and fictional comments, cleaning or scoring code and a dashboard view. Identify one strength and at most two improvements, including a negation or context poorly represented by the lexicon, or a filter inconsistent with the indicators if the supplied evidence shows it. Cite the relevant passage, distinguish observable errors from items to check, then suggest a hint and test. Do not rewrite my work and wait for my correction.
+> I am working on text cleaning, the sentiment lexicon and dashboard filters. Here are the instructions, relevant criteria and fictional comments, cleaning or scoring code and a dashboard view generated with fictional data. Identify one strength and at most two improvements, including a negation or context poorly represented by the lexicon, or a filter inconsistent with the indicators if the supplied evidence shows it. Cite the relevant passage, distinguish observable errors from items to check, then suggest a hint and test. Do not rewrite my work and wait for my correction.
 
 - Verify: Compare a few fictional texts with their scores. Test filters, counts and a case with no results; ensure lexicon limitations remain visible.
 - Revisit the correction: present the change and test result, then ask what still needs checking.
@@ -140,7 +132,9 @@ Privacy Do not share personal, confidential or protected data.
 
 ### Datasets
 
-[Download the module workspace (.zip)](../../downloads/donnees/stt1100-module-10-en.zip)
+The surveys for the adventure and challenge are in `data/sentiments_cours.csv` in your private repository. The download below is for the exercises only.
+
+[Download the public exercise data (.zip)](../../downloads/donnees/stt1100-module-10-en.zip)
 
 [Working comments and texts](../donnees.llms.md#dataset-card-textes-module-10) [Données Québec descriptions](data/quebec_dataset_descriptions.csv) [Quebec tourism events](data/quebec_tourism_events.csv)
 

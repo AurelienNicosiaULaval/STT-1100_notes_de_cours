@@ -8,7 +8,7 @@ STT-1100 Introduction à la science des données
 
 - Nettoyer et analyser des données textuelles.
 - Construire un lexique de sentiment simple en français.
-- Visualiser les tendances lexicales et émotionnelles dans le temps.
+- Comparer le vocabulaire et les scores de sentiment des neuf modules.
 - Utiliser TF-IDF pour repérer les mots distinctifs.
 - Créer un tableau de bord interactif avec `flexdashboard` et `shiny`.
 
@@ -41,25 +41,15 @@ Après les lectures, faites le [mini-test formatif du module 10](../module_10/mi
 
 ## Aventure
 
-Vous êtes analyste d’affaires junior engagé par la Faculté des sciences et de génie de l’Université Laval. Votre mandat est de produire un tableau de bord interactif à partir de commentaires fictifs. Des rétroactions réelles ne peuvent être utilisées que si l’enseignant·e fournit un fichier anonymisé et confirme explicitement le cadre d’utilisation.
+Dans [l’aventure 10](../module_10/aventure.llms.md), vous aiderez Anne-Sophie à choisir un module à revoir l’an prochain. Les neuf sondages des automnes 2025 et 2026 comptent 172 questionnaires remplis.
 
-[Aventure 10 - Au-delà des données : texte et tableau de bord](../module_10/aventure.llms.md)
+Clonez votre dépôt privé individuel, ouvrez `aventure-10.Rproj` dans RStudio, puis lancez `modele_dashboard.Rmd` avec **Run Document**. Le modèle lit déjà `data/sentiments_cours.csv`. Gardez les commentaires dans votre dépôt privé et utilisez des phrases inventées pour vos essais avec une IA.
 
-## Défi - Tableau de bord local ou partagé
+## Défi 10 - Tableau de bord des sondages
 
-Vous devez construire un tableau de bord interactif à partir du modèle fourni. Ce tableau de bord devra :
+Poursuivez dans le même dépôt. Adaptez le lexique, comparez le vocabulaire et les trois notes sur 5 par module et expliquez à Anne-Sophie ce que vous changeriez. Ajoutez au moins deux graphiques, dont un qui relie le score de sentiment à une note sur 5, et adaptez au moins un filtre.
 
-- Afficher un score de sentiment par semaine ;
-- Identifier les mots distinctifs (TF-IDF) ou un nuage de mots ;
-- Analyser les variables numériques (`plaisir`, `engagement`, `difficulte`) ;
-- Être personnalisé (filtrage, couleurs, résumé) ;
-- Fonctionner localement ; être déployé ou partagé seulement si cette consigne est donnée en classe.
-
-Commencez par le noyau minimal: faire fonctionner le gabarit localement, ajouter un filtre, un graphique et une conclusion courte. Ajoutez ensuite le sentiment, le TF-IDF, les variables numériques et les extensions visuelles.
-
-Consigne complète : [Défi 10 - Tableau de bord de rétroactions](../module_10/defi.llms.md)
-
-Dépôt de départ : `STT-1100/aventure-10`
+Le [défi 10](../module_10/defi.llms.md) est individuel et vaut **3 %** de la note finale. Remettez votre travail sur GitHub au plus tard le **dimanche 13 décembre 2026 à 23 h 55**, heure de Québec. Le tableau de bord doit fonctionner localement dans RStudio.
 
 ## Exercices de consolidation
 
@@ -74,17 +64,4 @@ Lien vers les exercices: [Exercices de consolidation](../module_10/exercices.llm
 
 ## Grille d’évaluation
 
-Chaque équipe doit remettre un tableau de bord interactif basé sur les données fictives fournies ou, seulement si cela est explicitement autorisé, sur un fichier anonymisé fourni par l’enseignant·e. Voici la grille utilisée pour l’évaluation :
-
-| Critère | Description | Points |
-|----|----|----|
-| **Nettoyage du texte** | Texte bien transformé, tokenisé, stopwords retirés | /10 |
-| **Lexique et score de sentiment** | Construction claire du lexique FR, application correcte par semaine | /15 |
-| **TF-IDF ou nuage de mots** | Analyse de mots distinctifs claire et bien illustrée | /15 |
-| **Analyse des variables numériques** | Moyennes ou tendances bien explorées (`plaisir`, `difficulte`, etc.) | /15 |
-| **Visualisations** | Graphiques lisibles, pertinents, esthétiques | /15 |
-| **Tableau de bord interactif (Shiny)** | Utilisation efficace de filtres et composants dynamiques | /15 |
-| **Personnalisation / effort créatif** | Adaptation du modèle fourni, effort visuel et rédactionnel | /10 |
-| **Accessibilité et partage** | Tableau de bord fonctionnel localement, avec lien valide seulement si un déploiement est demandé | /5 |
-
-**Total : /100**
+Consultez la [grille du défi 10 sur 100 points](../module_10/defi.llms.md#grille) pour vérifier votre travail avant la remise.

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Défi 10 — Tableau de bord de rétroactions – STT-1100 Introduction à la science des données</title>
+<title>Défi 10 - Tableau de bord des sondages – STT-1100 Introduction à la science des données</title>
 <style>
 
 code{white-space: pre-wrap;}
@@ -6391,17 +6391,11 @@ display: block !important;
     <h2 id="toc-title">Plan du défi</h2>
 
   <ul>
-  <li><a href="#mission" id="toc-mission" class="nav-link active" data-scroll-target="#mission">Mission</a></li>
-  <li><a href="#dépôt-de-départ" id="toc-dépôt-de-départ" class="nav-link" data-scroll-target="#dépôt-de-départ">Dépôt de départ</a></li>
-  <li><a href="#données" id="toc-données" class="nav-link" data-scroll-target="#données">Données</a></li>
-  <li><a href="#tableau-de-bord-attendu" id="toc-tableau-de-bord-attendu" class="nav-link" data-scroll-target="#tableau-de-bord-attendu">Tableau de bord attendu</a>
-  <ul class="collapse">
-  <li><a href="#noyau-minimal-à-faire-fonctionner-dabord" id="toc-noyau-minimal-à-faire-fonctionner-dabord" class="nav-link" data-scroll-target="#noyau-minimal-à-faire-fonctionner-dabord">Noyau minimal à faire fonctionner d’abord</a></li>
-  <li><a href="#éléments-à-ajouter-après-le-noyau" id="toc-éléments-à-ajouter-après-le-noyau" class="nav-link" data-scroll-target="#éléments-à-ajouter-après-le-noyau">Éléments à ajouter après le noyau</a></li>
-  </ul></li>
-  <li><a href="#confidentialité" id="toc-confidentialité" class="nav-link" data-scroll-target="#confidentialité">Confidentialité</a></li>
-  <li><a href="#livrables" id="toc-livrables" class="nav-link" data-scroll-target="#livrables">Livrables</a></li>
-  <li><a href="#grille-dévaluation" id="toc-grille-dévaluation" class="nav-link" data-scroll-target="#grille-dévaluation">Grille d’évaluation</a></li>
+  <li><a href="#la-question-danne-sophie" id="toc-la-question-danne-sophie" class="nav-link active" data-scroll-target="#la-question-danne-sophie">La question d’Anne-Sophie</a></li>
+  <li><a href="#point-de-départ" id="toc-point-de-départ" class="nav-link" data-scroll-target="#point-de-départ">Point de départ</a></li>
+  <li><a href="#travail-demandé" id="toc-travail-demandé" class="nav-link" data-scroll-target="#travail-demandé">Travail demandé</a></li>
+  <li><a href="#remise" id="toc-remise" class="nav-link" data-scroll-target="#remise">Remise</a></li>
+  <li><a href="#grille" id="toc-grille" class="nav-link" data-scroll-target="#grille">Grille d’évaluation</a></li>
   </ul>
 </nav>
     </div>
@@ -6410,7 +6404,7 @@ display: block !important;
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Défi 10 — Tableau de bord de rétroactions</h1>
+<h1 class="title">Défi 10 - Tableau de bord des sondages</h1>
 <p class="subtitle lead">STT-1100 • Introduction à la science des données</p>
 </div>
 
@@ -6428,131 +6422,107 @@ display: block !important;
 </header>
 
 
-<section id="mission" class="level2">
-<h2 class="anchored" data-anchor-id="mission">Mission</h2>
-<p>Vous devez construire un tableau de bord interactif à partir du fichier fictif fourni dans le dépôt. Un fichier de rétroactions réelles ne peut être utilisé que si l’enseignant·e le fournit anonymisé et confirme explicitement son usage dans ce défi.</p>
-<p>Le fichier principal de travail est <code>data/sentiments_cours.csv</code>. Par défaut, utilisez sa version exemple non réelle fournie dans le dépôt. Ne copiez pas de commentaires réels dans votre dépôt, même s’ils semblent anonymes.</p>
+<p><strong>Travail individuel · 3 % de la note finale</strong></p>
+<p>Remettez votre travail dans votre dépôt GitHub privé au plus tard le <strong>dimanche 13 décembre 2026 à 23 h 55</strong>, heure de Québec. <a href="https://www.brioeducation.ca/sites/ptmndbs905/evaluations/ptmndbs905-ohpkqle196/a-propos">Voir l’évaluation dans Brio</a></p>
+<section id="la-question-danne-sophie" class="level2">
+<h2 class="anchored" data-anchor-id="la-question-danne-sophie">La question d’Anne-Sophie</h2>
+<blockquote class="blockquote">
+<p>Si vous pouviez changer une chose dans le cours l’an prochain, que proposeriez-vous ? Qu’est-ce qui vous fait dire que ce changement serait utile ?</p>
+</blockquote>
+<p>Reprenez le tableau de bord commencé dans <a href="../module_10/aventure.html">l’aventure 10</a>. Anne-Sophie doit pouvoir y examiner les résultats d’un module, les comparer à ceux des autres modules et comprendre votre recommandation.</p>
 </section>
-<section id="dépôt-de-départ" class="level2">
-<h2 class="anchored" data-anchor-id="dépôt-de-départ">Dépôt de départ</h2>
-<p>Le dépôt de départ est :</p>
-<p><code>STT-1100/aventure-10</code></p>
-<p>Le modèle à modifier est :</p>
-<p><code>modele_dashboard.Rmd</code></p>
-<p>Le cours utilise principalement Quarto. Ce gabarit conserve le format <code>Rmd</code> parce que le tableau de bord demandé repose sur <code>flexdashboard</code>; il faut le modifier et le rendre dans ce format pour ce défi précis.</p>
+<section id="point-de-départ" class="level2">
+<h2 class="anchored" data-anchor-id="point-de-départ">Point de départ</h2>
+<p>Ouvrez <code>aventure-10.Rproj</code> dans votre dépôt individuel, puis <code>modele_dashboard.Rmd</code>. Cliquez sur <strong>Run Document</strong>. Le modèle lit déjà les 172 questionnaires anonymisés des automnes 2025 et 2026 dans <code>data/sentiments_cours.csv</code>. Le fichier <code>data/README.md</code> décrit les 13 questions.</p>
+<p>Les graphiques fournis servent de point de départ. Les <strong>deux graphiques à ajouter</strong> sont ceux de l’étape 4 de l’aventure. Si vous les avez déjà créés, reprenez-les ici.</p>
 </section>
-<section id="données" class="level2">
-<h2 class="anchored" data-anchor-id="données">Données</h2>
-<p>Le tableau de bord final doit être conçu pour fonctionner avec un fichier <code>data/sentiments_cours.csv</code> contenant, au minimum, les variables suivantes :</p>
-<ul>
-<li><code>id</code> : identifiant anonyme ;</li>
-<li><code>semaine</code> : numéro de semaine ou de module ;</li>
-<li><code>commentaire</code> : texte libre à analyser ;</li>
-<li><code>difficulte</code> : niveau de difficulté perçu ;</li>
-<li><code>engagement</code> : niveau d’engagement ;</li>
-<li><code>plaisir</code> : niveau de plaisir.</li>
+<section id="travail-demandé" class="level2">
+<h2 class="anchored" data-anchor-id="travail-demandé">Travail demandé</h2>
+<ol type="1">
+<li><strong>Préparez les commentaires.</strong> Expliquez quels textes vous analysez et comment vous les découpez en mots. Vérifiez le traitement des cases vides, des apostrophes et des mots fréquents. Utilisez une phrase inventée pour illustrer un choix de nettoyage.</li>
+<li><strong>Adaptez le lexique français.</strong> Ajoutez des mots pertinents pour le cours. Calculez le score de sentiment par module et expliquez une limite de votre méthode. Précisez combien de questionnaires contiennent au moins un mot du lexique.</li>
+<li><strong>Examinez le vocabulaire.</strong> Utilisez le TF-IDF ou un nuage de mots. Que remarquez-vous en comparant les modules ? Expliquez ce que représente la taille des mots ou la longueur des barres.</li>
+<li><strong>Analysez les trois notes sur 5.</strong> Comparez les moyennes par module pour la clarté du contenu (<code>clarte_contenu</code>), le réalisme des objectifs (<code>objectifs_realistes</code>) et la progression pendant l’aventure (<code>progression_aventure</code>). Chaque questionnaire doit compter une seule fois dans chaque moyenne.</li>
+<li><strong>Ajoutez au moins deux graphiques.</strong> Dans l’un des deux, mettez en relation le score de sentiment et l’une des trois notes sur 5. Choisissez le second en fonction de votre question. Adaptez au moins un filtre interactif et vérifiez que les résultats affichés correspondent à la sélection.</li>
+<li><strong>Répondez à Anne-Sophie.</strong> En quelques phrases, indiquez le module qui a retenu votre attention, le changement que vous proposez et les résultats qui motivent ce choix. Expliquez ce qui vous incite à la prudence.</li>
+</ol>
+<p>La question sur la difficulté du défi (<code>difficulte_defi</code>) offre trois choix de réponse. Si vous l’utilisez, comparez les effectifs ou les proportions de chaque catégorie.</p>
+</section>
+<section id="remise" class="level2">
+<h2 class="anchored" data-anchor-id="remise">Remise</h2>
+<p>Conservez le fichier de sondages dans votre dépôt privé. Présentez les résultats sous forme de tableaux, de graphiques ou de résumés, sans citer les commentaires. Pour demander de l’aide à un outil d’IA, utilisez des phrases inventées et suivez les <a href="../ia.html">consignes du cours</a>.</p>
+<p>Faites un <strong>commit</strong>, puis un <strong>push</strong> de <code>modele_dashboard.Rmd</code> et de <code>README.md</code> sur GitHub. Vérifiez ensuite les points suivants.</p>
+<ul class="task-list">
+<li><label><input type="checkbox"><code>modele_dashboard.Rmd</code> s’ouvre avec <strong>Run Document</strong> dans une nouvelle session R.</label></li>
+<li><label><input type="checkbox">Les filtres fonctionnent quand vous choisissez une seule session, un seul module ou aucun module.</label></li>
+<li><label><input type="checkbox">Le fichier <code>README.md</code> indique comment lancer votre tableau de bord et quels packages installer.</label></li>
+<li><label><input type="checkbox">Vos dernières modifications figurent dans votre dépôt individuel avec les fichiers de départ.</label></li>
 </ul>
-<p>Si vous utilisez une variable recodée ou dérivée, indiquez-le clairement dans le tableau de bord.</p>
+<p>Le tableau de bord doit fonctionner localement avec Shiny. Gardez-le privé. Aucun fichier HTML n’est demandé.</p>
 </section>
-<section id="tableau-de-bord-attendu" class="level2">
-<h2 class="anchored" data-anchor-id="tableau-de-bord-attendu">Tableau de bord attendu</h2>
-<section id="noyau-minimal-à-faire-fonctionner-dabord" class="level3">
-<h3 class="anchored" data-anchor-id="noyau-minimal-à-faire-fonctionner-dabord">Noyau minimal à faire fonctionner d’abord</h3>
-<ul>
-<li>ouvrir le gabarit localement sans erreur;</li>
-<li>ajouter au moins un filtre interactif;</li>
-<li>produire un graphique lisible;</li>
-<li>rédiger une courte conclusion reliée à ce graphique.</li>
-</ul>
-</section>
-<section id="éléments-à-ajouter-après-le-noyau" class="level3">
-<h3 class="anchored" data-anchor-id="éléments-à-ajouter-après-le-noyau">Éléments à ajouter après le noyau</h3>
-<p>Votre tableau de bord doit :</p>
-<ul>
-<li>afficher un score de sentiment par semaine ;</li>
-<li>identifier les mots distinctifs avec TF-IDF ou produire un nuage de mots ;</li>
-<li>analyser les variables numériques <code>plaisir</code>, <code>engagement</code> et <code>difficulte</code> ;</li>
-<li>inclure au moins un filtre interactif ;</li>
-<li>présenter un court résumé des observations principales ;</li>
-<li>être personnalisé sans nuire à la lisibilité.</li>
-</ul>
-</section>
-</section>
-<section id="confidentialité" class="level2">
-<h2 class="anchored" data-anchor-id="confidentialité">Confidentialité</h2>
-<p>Les rétroactions étudiantes doivent rester anonymes. Ne publiez pas de commentaires contenant des informations permettant d’identifier une personne. Par défaut, les données fictives sont la seule donnée à déposer dans GitHub.</p>
-<p>Si l’enseignant·e autorise exceptionnellement un fichier réel, utilisez uniquement la version fournie, conservez le minimum nécessaire au tableau de bord, ne la republiez pas et suivez les consignes de conservation données en classe.</p>
-</section>
-<section id="livrables" class="level2">
-<h2 class="anchored" data-anchor-id="livrables">Livrables</h2>
-<p>Votre dépôt GitHub doit contenir :</p>
-<ul>
-<li>le fichier <code>modele_dashboard.Rmd</code> modifié ;</li>
-<li>le rendu HTML final ou les instructions nécessaires pour lancer le tableau de bord localement ;</li>
-<li>les données fictives nécessaires au rendu, sans rétroaction réelle ;</li>
-<li>un court fichier <code>README.md</code> expliquant comment ouvrir localement le tableau de bord et, si demandé, comment le déployer.</li>
-</ul>
-<p>Le livrable minimal est un tableau de bord reproductible qui fonctionne localement. Le déploiement public ou le partage d’un lien externe est requis seulement si cette consigne est donnée en classe.</p>
-</section>
-<section id="grille-dévaluation" class="level2">
-<h2 class="anchored" data-anchor-id="grille-dévaluation">Grille d’évaluation</h2>
+<section id="grille" class="level2">
+<h2 class="anchored" data-anchor-id="grille">Grille d’évaluation</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 27%">
-<col style="width: 52%">
-<col style="width: 19%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Critère</th>
-<th>Description</th>
-<th>Points</th>
+<th style="text-align: left;">Critère</th>
+<th style="text-align: left;">Ce qui sera évalué</th>
+<th style="text-align: right;">Points</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Nettoyage du texte</td>
-<td>Texte transformé, tokenisé, stopwords retirés, valeurs manquantes traitées</td>
-<td>/10</td>
+<td style="text-align: left;">Nettoyage du texte</td>
+<td style="text-align: left;">Le découpage en mots, les mots retirés et le traitement des valeurs manquantes sont justifiés.</td>
+<td style="text-align: right;">10</td>
 </tr>
 <tr class="even">
-<td>Lexique et score de sentiment</td>
-<td>Lexique français clair, application correcte par semaine, limites expliquées</td>
-<td>/15</td>
+<td style="text-align: left;">Lexique et score de sentiment</td>
+<td style="text-align: left;">Le lexique est adapté au cours. Le calcul par module, la couverture du lexique et ses limites sont expliqués.</td>
+<td style="text-align: right;">15</td>
 </tr>
 <tr class="odd">
-<td>TF-IDF ou nuage de mots</td>
-<td>Analyse claire des mots distinctifs, visualisation lisible</td>
-<td>/15</td>
+<td style="text-align: left;">TF-IDF ou nuage de mots</td>
+<td style="text-align: left;">La représentation est lisible et la comparaison du vocabulaire est bien interprétée.</td>
+<td style="text-align: right;">15</td>
 </tr>
 <tr class="even">
-<td>Variables numériques</td>
-<td>Tendances ou moyennes bien explorées pour <code>plaisir</code>, <code>engagement</code>, <code>difficulte</code></td>
-<td>/15</td>
+<td style="text-align: left;">Variables numériques</td>
+<td style="text-align: left;">Les moyennes des trois notes sur 5 sont exactes et les écarts entre modules sont commentés.</td>
+<td style="text-align: right;">15</td>
 </tr>
 <tr class="odd">
-<td>Visualisations</td>
-<td>Graphiques pertinents, lisibles et bien titrés</td>
-<td>/15</td>
+<td style="text-align: left;">Visualisations</td>
+<td style="text-align: left;">Les deux graphiques ajoutés sont lisibles et bien titrés. L’un relie le score de sentiment à une note sur 5.</td>
+<td style="text-align: right;">15</td>
 </tr>
 <tr class="even">
-<td>Interactivité</td>
-<td>Filtres ou composants Shiny utiles pour explorer les données</td>
-<td>/15</td>
+<td style="text-align: left;">Interactivité</td>
+<td style="text-align: left;">Au moins un filtre a été adapté. Les graphiques et les effectifs suivent la sélection.</td>
+<td style="text-align: right;">15</td>
 </tr>
 <tr class="odd">
-<td>Personnalisation</td>
-<td>Adaptation du modèle, choix visuels cohérents, résumé utile</td>
-<td>/10</td>
+<td style="text-align: left;">Personnalisation et interprétation</td>
+<td style="text-align: left;">La présentation facilite la lecture. La recommandation s’appuie sur les résultats et tient compte des limites.</td>
+<td style="text-align: right;">10</td>
 </tr>
 <tr class="even">
-<td>Accessibilité et partage</td>
-<td>Tableau de bord fonctionnel localement, filtres et graphiques lisibles, avec lien valide seulement si un déploiement est demandé</td>
-<td>/5</td>
+<td style="text-align: left;">Accès au tableau de bord</td>
+<td style="text-align: left;">Les consignes du <code>README.md</code> permettent de lancer le tableau de bord localement avec les données du dépôt privé.</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;"><strong>100</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Total : /100</p>
 
 
 </section>

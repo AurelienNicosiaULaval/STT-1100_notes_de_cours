@@ -172,9 +172,9 @@ Produit attendu: argument clair, support visuel et vidéo accessible.
 
 ### Défi 10
 
-Tableau de bord interactif à partir du fichier fictif fourni. Un fichier réel ne peut être utilisé que s'il est anonymisé et explicitement autorisé.
+Analysez les sondages anonymisés des deux cohortes et proposez une amélioration du cours.
 
-Produit attendu: tableau de bord local reproductible, données protégées et README utile.
+Remettez votre tableau de bord Shiny dans votre dépôt privé individuel avec les instructions de lancement dans le README.
 
 [Consulter le défi 10](module_10/defi.llms.md)
 

@@ -172,9 +172,9 @@ Expected product: clear argument, visual support and accessible video.
 
 ### Challenge 10
 
-Interactive dashboard from the supplied fictitious file. A real file may be used only when it is anonymized and explicitly authorized.
+Analyze the anonymized surveys from both cohorts and recommend a change to the course.
 
-Expected product: reproducible local dashboard, protected data and useful README.
+Submit your Shiny dashboard in your individual private repository with instructions in the README for running it locally.
 
 [View challenge 10](module_10/defi.llms.md)
 

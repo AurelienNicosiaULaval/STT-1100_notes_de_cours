@@ -6,7 +6,7 @@ Communiquer une analyse avec du texte, des tableaux et des sorties interactives.
 
 Fil principalTexte, sentiments et tableau de bord
 
-DonnéesCommentaires et corpus de travail
+Données172 questionnaires de 2025 et 2026
 
 DéfiTableau de bord interactif local
 
@@ -34,33 +34,31 @@ texte préparé graphique lecture interactive
 
 - Nettoyer et analyser des données textuelles.
 - Construire un lexique de sentiment simple en français.
-- Visualiser les tendances lexicales et émotionnelles dans le temps.
+- Comparer le vocabulaire et les scores de sentiment des neuf modules.
 - Utiliser TF-IDF pour repérer les mots distinctifs.
 - Créer un tableau de bord interactif avec `flexdashboard` et `shiny`.
 
 ## Préparer le module
 
-### Prérequis
+### Démarrage
 
-Reprenez les limites de modèle du module 9, les transformations de texte de base et les principes de confidentialité du module 7. Le gabarit est en `Rmd` parce que le tableau de bord demandé utilise `flexdashboard`; le reste du cours demeure en Quarto.
+Clonez votre dépôt privé individuel. Dans RStudio, ouvrez `aventure-10.Rproj`, puis `modele_dashboard.Rmd`. Cliquez sur **Run Document** pour lancer le tableau de bord Shiny.
 
-### Parcours minimal
+### Les sondages
 
-Utilisez d’abord les données fictives fournies. Faites fonctionner localement le gabarit, ajoutez un filtre, un graphique et une courte conclusion. L’analyse textuelle soutient le tableau de bord: elle ne remplace pas le livrable.
+Le modèle lit déjà les réponses des automnes 2025 et 2026. Laissez les neuf modules cochés et changez de session. Le compteur devrait passer de 172 questionnaires à 82 pour 2025 ou à 90 pour 2026.
 
-### Extensions après le minimum
+### La question d’Anne-Sophie
 
-Ajoutez ensuite le sentiment, le TF-IDF, les variables numériques, puis seulement les options plus ambitieuses comme nuage de mots, `plotly` ou personnalisation avancée.
+Quel module proposeriez-vous de revoir l’an prochain ? Appuyez votre recommandation sur les commentaires et les notes de clarté, de réalisme des objectifs et de progression.
 
-### Rétroactions de cours
+### Confidentialité
 
-N’utilisez des rétroactions réelles que si l’enseignant·e le confirme. Retirez les informations identifiantes, conservez la version anonymisée minimale et ne partagez jamais les données ni un lien public sans autorisation explicite.
-
-## Plan d’apprentissage
+Gardez les sondages et le tableau de bord dans votre dépôt privé. Présentez des résultats d’ensemble. Pour demander de l’aide à une IA, utilisez des phrases inventées.
 
 ## Plan d’apprentissage
 
-Les cartes reprennent les cinq étapes du plan: lectures, aventure, défi, exercices et rétroaction avec ou sans IA. Ouvrez les cartes pour voir l’action attendue et le lien utile. La rétroaction revient sur un élément du travail déjà réalisé; elle ne demande aucune remise supplémentaire.
+Commencez par les lectures, puis suivez l’aventure. Vous poursuivrez le défi dans le même dépôt. Les exercices et la rétroaction vous permettent de vérifier votre travail sans remise supplémentaire.
 
 1 Lectures à faire Préparer texte, tableaux de bord et communication interactive. Dans la carte Ouvrir la carteRéduire
 
@@ -86,31 +84,23 @@ Pour vous préparer, consultez les ressources suivantes :
 
 Après les lectures, vérifiez les idées clés avec le [mini-test formatif du module 10](mini_test.llms.md).
 
-2 Aventure Transformer des textes en résultats visuels partageables. [Aventure](aventure.llms.md) Ouvrir la carteRéduire
+2 Aventure Explorer les réponses aux sondages des neuf modules. [Aventure](aventure.llms.md) Ouvrir la carteRéduire
 
-Objectif Passer de la lecture à la pratique guidée.
+Dans [l’aventure 10](aventure.llms.md), essayez le nettoyage du texte et le calcul du score sur des phrases inventées. Retrouvez ensuite ces étapes dans le modèle et comparez les modules à l’aide des filtres.
 
-Ressource [Page Aventure](aventure.llms.md)
+Si le score vaut zéro, comment savoir si le lexique a reconnu des mots ?
 
-Action Suivre les consignes, exécuter le code et garder les sorties importantes.
+3 Défi Proposer une amélioration du cours à partir des sondages. [Défi](defi.llms.md) Ouvrir la carteRéduire
 
-Résultat Un premier objet de travail que vous pouvez expliquer.
+### Défi 10 - Tableau de bord des sondages
 
-Arrêtez-vous après chaque résultat important et formulez ce qu’il montre.
+**Travail individuel · 3 % · Remise le 13 décembre 2026 à 23 h 55, heure de Québec.**
 
-3 Défi Ouvrir localement ou partager un tableau de bord final cohérent. [Défi](defi.llms.md) Ouvrir la carteRéduire
+- Enrichissez le lexique et comparez les scores, le vocabulaire et les trois notes sur 5 par module.
+- Adaptez au moins un filtre et ajoutez au moins deux graphiques. L’un d’eux doit comparer le score de sentiment à l’une des trois notes.
+- Recommandez un changement à Anne-Sophie et expliquez les limites de votre analyse.
 
-### Défi - Tableau de bord local ou partagé
-
-Vous devez construire un tableau de bord interactif à partir du modèle fourni. Ce tableau de bord devra :
-
-- Afficher un score de sentiment par semaine ;
-- Identifier les mots distinctifs (TF-IDF) ou un nuage de mots ;
-- Analyser les variables numériques (`plaisir`, `engagement`, `difficulte`) ;
-- Être personnalisé (filtrage, couleurs, résumé) ;
-- Fonctionner localement ; être déployé ou partagé seulement si cette consigne est donnée en classe.
-
-La consigne complète est disponible dans la page [Défi 10](defi.llms.md). Le dépôt de départ est `STT-1100/aventure-10`. Le fonctionnement local est le minimum attendu ; le déploiement dépend des consignes données en classe.
+Remettez le tableau de bord dans votre dépôt privé. Il doit fonctionner localement dans RStudio. Consultez les [consignes du défi 10](defi.llms.md) et la [grille d’évaluation](defi.llms.md#grille).
 
 4 Exercices Consolider tokens, sentiment, TF-IDF et synthèses de tableau de bord. [Exercices](exercices.llms.md) Ouvrir la carteRéduire
 
@@ -128,7 +118,7 @@ Après une première tentative, choisissez un point à améliorer sur le nettoya
 
 Une demande adaptée au module 10
 
-> Je travaille sur le nettoyage textuel, le lexique de sentiment et les filtres du tableau de bord. Voici la consigne, les critères pertinents et des commentaires fictifs, le code de nettoyage ou de score et une vue du tableau de bord. Relève un point réussi et au maximum deux améliorations, dont une négation ou un contexte mal représenté par le lexique, ou un filtre incohérent avec les indicateurs si les éléments fournis le montrent. Cite le passage concerné, distingue erreur observable et point à vérifier, puis propose un indice et un test. Ne réécris pas mon travail et attends ma correction.
+> Je travaille sur le nettoyage textuel, le lexique de sentiment et les filtres du tableau de bord. Voici la consigne, les critères pertinents et des commentaires fictifs, le code de nettoyage ou de score et une vue du tableau de bord obtenue avec les données fictives. Relève un point réussi et au maximum deux améliorations, dont une négation ou un contexte mal représenté par le lexique, ou un filtre incohérent avec les indicateurs si les éléments fournis le montrent. Cite le passage concerné, distingue erreur observable et point à vérifier, puis propose un indice et un test. Ne réécris pas mon travail et attends ma correction.
 
 - Vérifier: Comparez quelques textes fictifs à leur score. Testez les filtres, les effectifs et un cas sans résultat; assurez-vous que les limites du lexique restent visibles.
 - Revenir sur la correction: présentez le changement et le résultat du test, puis demandez ce qui reste à vérifier.
@@ -142,7 +132,9 @@ Confidentialité Ne transmettez aucune donnée personnelle, confidentielle ou pr
 
 ### Bases de données
 
-[Télécharger le dossier de travail du module (.zip)](../downloads/donnees/stt1100-module-10-fr.zip)
+Les sondages de l’aventure et du défi se trouvent dans votre dépôt privé, dans `data/sentiments_cours.csv`. Le dossier ci-dessous sert uniquement aux exercices.
+
+[Télécharger les données publiques des exercices (.zip)](../downloads/donnees/stt1100-module-10-fr.zip)
 
 [Commentaires et textes de travail](../donnees.llms.md#dataset-card-textes-module-10) [Descriptions de Données Québec](data/descriptions_donnees_quebec.csv) [Événements touristiques québécois](data/evenements_touristiques_quebec.csv)
 

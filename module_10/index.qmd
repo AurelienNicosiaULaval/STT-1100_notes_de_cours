@@ -19,7 +19,7 @@ format:
 
 ::: {.module-fact}
 <span class="resource-icon" aria-hidden="true"><i class="bi bi-database"></i></span>
-<span><span class="fact-label">Données</span><span class="fact-value">Commentaires et corpus de travail</span></span>
+<span><span class="fact-label">Données</span><span class="fact-value">172 questionnaires de 2025 et 2026</span></span>
 :::
 
 ::: {.module-fact}
@@ -59,7 +59,7 @@ format:
 
 -  Nettoyer et analyser des données textuelles.
 -  Construire un lexique de sentiment simple en français.
--  Visualiser les tendances lexicales et émotionnelles dans le temps.
+-  Comparer le vocabulaire et les scores de sentiment des neuf modules.
 -  Utiliser TF-IDF pour repérer les mots distinctifs.
 -  Créer un tableau de bord interactif avec `flexdashboard` et `shiny`.
 
@@ -67,35 +67,33 @@ format:
 
 ::: {.module-readiness}
 ::: {.module-readiness-card}
-### Prérequis
+### Démarrage
 
-Reprenez les limites de modèle du module 9, les transformations de texte de base et les principes de confidentialité du module 7. Le gabarit est en `Rmd` parce que le tableau de bord demandé utilise `flexdashboard`; le reste du cours demeure en Quarto.
+Clonez votre dépôt privé individuel. Dans RStudio, ouvrez `aventure-10.Rproj`, puis `modele_dashboard.Rmd`. Cliquez sur **Run Document** pour lancer le tableau de bord Shiny.
 :::
 
 ::: {.module-readiness-card}
-### Parcours minimal
+### Les sondages
 
-Utilisez d'abord les données fictives fournies. Faites fonctionner localement le gabarit, ajoutez un filtre, un graphique et une courte conclusion. L'analyse textuelle soutient le tableau de bord: elle ne remplace pas le livrable.
+Le modèle lit déjà les réponses des automnes 2025 et 2026. Laissez les neuf modules cochés et changez de session. Le compteur devrait passer de 172 questionnaires à 82 pour 2025 ou à 90 pour 2026.
 :::
 
 ::: {.module-readiness-card}
-### Extensions après le minimum
+### La question d’Anne-Sophie
 
-Ajoutez ensuite le sentiment, le TF-IDF, les variables numériques, puis seulement les options plus ambitieuses comme nuage de mots, `plotly` ou personnalisation avancée.
+Quel module proposeriez-vous de revoir l’an prochain ? Appuyez votre recommandation sur les commentaires et les notes de clarté, de réalisme des objectifs et de progression.
 :::
 
 ::: {.module-readiness-card}
-### Rétroactions de cours
+### Confidentialité
 
-N'utilisez des rétroactions réelles que si l'enseignant·e le confirme. Retirez les informations identifiantes, conservez la version anonymisée minimale et ne partagez jamais les données ni un lien public sans autorisation explicite.
+Gardez les sondages et le tableau de bord dans votre dépôt privé. Présentez des résultats d’ensemble. Pour demander de l’aide à une IA, utilisez des phrases inventées.
 :::
 :::
 
 ## Plan d’apprentissage
 
-## Plan d’apprentissage
-
-Les cartes reprennent les cinq étapes du plan: lectures, aventure, défi, exercices et rétroaction avec ou sans IA. Ouvrez les cartes pour voir l’action attendue et le lien utile. La rétroaction revient sur un élément du travail déjà réalisé; elle ne demande aucune remise supplémentaire.
+Commencez par les lectures, puis suivez l’aventure. Vous poursuivrez le défi dans le même dépôt. Les exercices et la rétroaction vous permettent de vérifier votre travail sans remise supplémentaire.
 
 ```{=html}
 <div class="path-grid interactive-path module-path learning-plan-path">
@@ -133,32 +131,32 @@ Les cartes reprennent les cinq étapes du plan: lectures, aventure, défi, exerc
 <details class="path-card learning-plan-card" id="aventure">
   <summary><span class="path-number">2</span>
   <span class="path-title">Aventure</span>
-  <span class="path-preview">Transformer des textes en résultats visuels partageables.</span>
+  <span class="path-preview">Explorer les réponses aux sondages des neuf modules.</span>
   <span class="path-resource"><a class="summary-resource-link adventure-link" href="aventure.html">Aventure</a></span>
   <span class="path-toggle"><span class="closed-label">Ouvrir la carte</span><span class="open-label">Réduire</span></span></summary>
   <div class="step-detail">
-  <p><span class="step-label">Objectif</span> Passer de la lecture à la pratique guidée.</p><p><span class="step-label">Ressource</span> <a class="summary-resource-link adventure-link" href="aventure.html">Page Aventure</a></p><p><span class="step-label">Action</span> Suivre les consignes, exécuter le code et garder les sorties importantes.</p><p><span class="step-label">Résultat</span> Un premier objet de travail que vous pouvez expliquer.</p>
-  <div class="ae-box"><p class="ae-title">Arrêtez-vous après chaque résultat important et formulez ce qu’il montre.</p></div>
+<p>Dans <a href="aventure.html">l’aventure 10</a>, essayez le nettoyage du texte et le calcul du score sur des phrases inventées. Retrouvez ensuite ces étapes dans le modèle et comparez les modules à l’aide des filtres.</p>
+  <div class="ae-box"><p class="ae-title">Si le score vaut zéro, comment savoir si le lexique a reconnu des mots ?</p></div>
+
   </div>
   </details>
 <details class="path-card learning-plan-card" id="defi">
   <summary><span class="path-number">3</span>
   <span class="path-title">Défi</span>
-  <span class="path-preview">Ouvrir localement ou partager un tableau de bord final cohérent.</span>
+  <span class="path-preview">Proposer une amélioration du cours à partir des sondages.</span>
   <span class="path-resource"><a class="summary-resource-link challenge-link" href="defi.html">Défi</a></span>
   <span class="path-toggle"><span class="closed-label">Ouvrir la carte</span><span class="open-label">Réduire</span></span></summary>
       <div class="step-detail plan-section-detail">
       <div class="plan-section-copy">
-<h3 class="unnumbered" id="defi-tableau-de-bord-local-ou-partage">Défi - Tableau de bord local ou partagé</h3>
-<p>Vous devez construire un tableau de bord interactif à partir du modèle fourni. Ce tableau de bord devra :</p>
+<h3 class="unnumbered" id="defi-tableau-de-bord-local-ou-partage">Défi 10 - Tableau de bord des sondages</h3>
+<p><strong>Travail individuel · 3 % · Remise le 13 décembre 2026 à 23 h 55, heure de Québec.</strong></p>
 <ul>
-<li>Afficher un score de sentiment par semaine ;</li>
-<li>Identifier les mots distinctifs (TF-IDF) ou un nuage de mots ;</li>
-<li>Analyser les variables numériques (<code>plaisir</code>, <code>engagement</code>, <code>difficulte</code>) ;</li>
-<li>Être personnalisé (filtrage, couleurs, résumé) ;</li>
-<li>Fonctionner localement ; être déployé ou partagé seulement si cette consigne est donnée en classe.</li>
+<li>Enrichissez le lexique et comparez les scores, le vocabulaire et les trois notes sur 5 par module.</li>
+<li>Adaptez au moins un filtre et ajoutez au moins deux graphiques. L’un d’eux doit comparer le score de sentiment à l’une des trois notes.</li>
+<li>Recommandez un changement à Anne-Sophie et expliquez les limites de votre analyse.</li>
 </ul>
-<p>La consigne complète est disponible dans la page <a href="defi.html">Défi 10</a>. Le dépôt de départ est <code>STT-1100/aventure-10</code>. Le fonctionnement local est le minimum attendu ; le déploiement dépend des consignes données en classe.</p>
+<p>Remettez le tableau de bord dans votre dépôt privé. Il doit fonctionner localement dans RStudio. Consultez les <a href="defi.html">consignes du défi 10</a> et la <a href="defi.html#grille">grille d’évaluation</a>.</p>
+
       </div>
     </div>
   </details>
@@ -185,7 +183,7 @@ Les cartes reprennent les cinq étapes du plan: lectures, aventure, défi, exerc
   <p>Après une première tentative, choisissez un point à améliorer sur le nettoyage textuel, le lexique de sentiment et les filtres du tableau de bord. Utilisez la <a href="../ia.html#feedback-cycle">démarche de rétroaction</a> avec ou sans IA; cette routine n'ajoute pas de remise aux consignes.</p>
   <details class="feedback-request">
     <summary>Une demande adaptée au module 10</summary>
-    <blockquote><p>Je travaille sur le nettoyage textuel, le lexique de sentiment et les filtres du tableau de bord. Voici la consigne, les critères pertinents et des commentaires fictifs, le code de nettoyage ou de score et une vue du tableau de bord. Relève un point réussi et au maximum deux améliorations, dont une négation ou un contexte mal représenté par le lexique, ou un filtre incohérent avec les indicateurs si les éléments fournis le montrent. Cite le passage concerné, distingue erreur observable et point à vérifier, puis propose un indice et un test. Ne réécris pas mon travail et attends ma correction.</p></blockquote>
+    <blockquote><p>Je travaille sur le nettoyage textuel, le lexique de sentiment et les filtres du tableau de bord. Voici la consigne, les critères pertinents et des commentaires fictifs, le code de nettoyage ou de score et une vue du tableau de bord obtenue avec les données fictives. Relève un point réussi et au maximum deux améliorations, dont une négation ou un contexte mal représenté par le lexique, ou un filtre incohérent avec les indicateurs si les éléments fournis le montrent. Cite le passage concerné, distingue erreur observable et point à vérifier, puis propose un indice et un test. Ne réécris pas mon travail et attends ma correction.</p></blockquote>
   </details>
   <ul>
     <li>Vérifier: Comparez quelques textes fictifs à leur score. Testez les filtres, les effectifs et un cas sans résultat; assurez-vous que les limites du lexique restent visibles.</li>
@@ -205,7 +203,8 @@ Les cartes reprennent les cinq étapes du plan: lectures, aventure, défi, exerc
 <div class="module-resource-panel">
   <div class="module-resource-section">
   <h3>Bases de données</h3>
-  <p class="dataset-download-wrap"><a class="dataset-download" href="../downloads/donnees/stt1100-module-10-fr.zip" download>Télécharger le dossier de travail du module (.zip)</a></p>
+  <p>Les sondages de l’aventure et du défi se trouvent dans votre dépôt privé, dans <code>data/sentiments_cours.csv</code>. Le dossier ci-dessous sert uniquement aux exercices.</p>
+  <p class="dataset-download-wrap"><a class="dataset-download" href="../downloads/donnees/stt1100-module-10-fr.zip" download>Télécharger les données publiques des exercices (.zip)</a></p>
   <div class="module-chip-list">
   <a class="module-resource-chip data-chip" href="../donnees.html#dataset-card-textes-module-10"><span class="chip-icon" aria-hidden="true"><i class="bi bi-database"></i></span><span>Commentaires et textes de travail</span></a>
   <a class="module-resource-chip data-chip" href="data/descriptions_donnees_quebec.csv"><span class="chip-icon" aria-hidden="true"><i class="bi bi-database"></i></span><span>Descriptions de Données Québec</span></a>

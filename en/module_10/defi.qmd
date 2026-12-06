@@ -1,5 +1,5 @@
 ---
-title: "Challenge 10 — Feedback dashboard"
+title: "Challenge 10 - Course survey dashboard"
 subtitle: "STT-1100 • Introduction to Data Science"
 format:
   html:
@@ -15,85 +15,56 @@ editor_options:
   chunk_output_type: console
 ---
 
-## Mission
+**Individual assignment · 3% of your final grade**
 
-Build an interactive dashboard from the fictitious file supplied in the repository. Real feedback may be used only when the instructor provides it in anonymized form and explicitly confirms its permitted use in this challenge.
+Submit your work in your private GitHub repository by **Sunday, December 13, 2026 at 11:55 p.m.** Québec time. [View the assignment in Brio](https://www.brioeducation.ca/sites/ptmndbs905/evaluations/ptmndbs905-ohpkqle196/a-propos)
 
-The working file is `data/sentiments_cours.csv`. By default, use the non-real example version supplied in the repository. Do not copy real comments into your repository, even when they appear anonymous.
+## Anne-Sophie’s question
 
-## Starter repository
+> If you could change one thing about the course next year, what would you suggest? What makes you think it would help?
 
-The starter repository is:
+Build on the dashboard you started in [Adventure 10](aventure.qmd). Anne-Sophie should be able to explore a module, compare it with other modules and understand your recommendation.
 
-`STT-1100/aventure-10`
+## Getting started
 
-The template to modify is:
+Open `aventure-10.Rproj` in your individual repository, then open `modele_dashboard.Rmd`. Click **Run Document**. The template loads the 172 anonymized questionnaires from fall 2025 and fall 2026 in `data/sentiments_cours.csv`. The file `data/README.md` describes the 13 questions.
 
-`modele_dashboard.Rmd`
+The **two additional charts** are the ones from Step 4 of the adventure. If you already created them, use them here.
 
-The course primarily uses Quarto. This template retains the `Rmd` format because the requested dashboard relies on `flexdashboard`; modify and render it in that format for this specific challenge.
+## What to do
 
-## Data
+1. **Prepare the comments.** Describe which texts you use and how you split them into words. Check how you handle blanks, apostrophes and common words. Illustrate one cleaning decision with an invented sentence.
+2. **Adapt the French lexicon.** Add words that fit the course. Compute a sentiment score for each module and explain one limitation of your method. Report how many questionnaires contain at least one match.
+3. **Explore the vocabulary.** Use TF-IDF or a word cloud. What do you notice across modules? Explain what the word sizes or bar lengths represent.
+4. **Analyze the three ratings out of five.** Compare module means for clarity (`clarte_contenu`), realistic objectives (`objectifs_realistes`) and progress during the adventure (`progression_aventure`). Each questionnaire should count once in each mean.
+5. **Add at least two charts.** Use one to relate the sentiment score to one of the three ratings. Choose the second based on your question. Adapt at least one interactive filter and check that the displayed results reflect the selection.
+6. **Answer Anne-Sophie.** In a few sentences, identify a module, suggest a change and explain which findings support it. What limits your confidence in that recommendation?
 
-The final dashboard must be designed to work with a `data/sentiments_cours.csv` file containing at least the following variables. The column names are kept in French to match the R template.
+The question on challenge difficulty (`difficulte_defi`) has three possible answers. If you use this question, compare counts or proportions for each category.
 
--   `id`: anonymous identifier;
--   `semaine`: week or module number;
--   `commentaire`: free text to analyze;
--   `difficulte`: perceived difficulty level;
--   `engagement`: engagement level;
--   `plaisir`: enjoyment level.
+## Submission
 
-If you use a recoded or derived variable, state that clearly in the dashboard.
+Keep the survey file in your private repository. Present aggregate results in tables, charts or summaries without quoting comments. If you use an AI tool for help, use invented sentences and follow the [course guidelines](../ia.qmd).
 
-## Expected dashboard
+**Commit** and **push** `modele_dashboard.Rmd` and `README.md` to GitHub. Then check the following.
 
-### Minimum core to make work first
+- [ ] `modele_dashboard.Rmd` runs with **Run Document** in a fresh R session.
+- [ ] The filters work when you select one session, one module or no modules.
+- [ ] `README.md` explains how to start the dashboard and which packages to install.
+- [ ] Your individual repository contains your latest changes and the original supporting files.
 
-- open the template locally without an error;
-- add at least one interactive filter;
-- produce one readable chart;
-- write a short conclusion linked to that chart.
+Run the dashboard locally with Shiny and keep it private. No HTML submission is required.
 
-### Elements to add after the core
+## Grading rubric {#grille}
 
-Your dashboard must:
-
--   display a sentiment score by week;
--   identify distinctive words using TF-IDF or produce a word cloud;
--   analyze the numerical variables `plaisir`, `engagement`, and `difficulte`;
--   include at least one interactive filter;
--   present a short summary of the main observations;
--   be personalized without reducing readability.
-
-## Confidentiality
-
-Student feedback must remain anonymous. Do not publish comments that could identify a person. By default, fictitious data are the only data to place in GitHub.
-
-If the instructor exceptionally authorizes a real file, use only the supplied version, keep the minimum required for the dashboard, do not republish it and follow the retention instructions given in class.
-
-## Deliverables
-
-Your GitHub repository must contain:
-
--   the modified `modele_dashboard.Rmd` file;
--   the final HTML output or the instructions needed to run the dashboard locally;
--   the fictitious data needed for rendering, with no real feedback;
--   a short `README.md` explaining how to open the dashboard locally and, if requested, how to deploy it.
-
-The minimal deliverable is a reproducible dashboard that works locally. Public deployment or sharing an external link is required only if that instruction is given in class.
-
-## Evaluation grid
-
-| Criterion | Description | Points |
-|-------------------|--------------------------------------|---------|
-| Text cleaning | Text transformed, tokenized, stopwords removed, missing values handled | /10 |
-| Lexicon and sentiment score | Clear French lexicon, correct weekly application, limits explained | /15 |
-| TF-IDF or word cloud | Clear analysis of distinctive words, readable visualization | /15 |
-| Numerical variables | Trends or averages well explored for `plaisir`, `engagement`, `difficulte` | /15 |
-| Visualizations | Relevant, readable and well-titled charts | /15 |
-| Interactivity | Useful Shiny filters or components for exploring the data | /15 |
-| Personalization | Adaptation of the template, coherent visual choices, useful summary | /10 |
-| Accessibility and sharing | Dashboard works locally, filters and charts are readable, with a valid link only if deployment is requested | /5 |
-
-Total: /100
+| Criterion | What will be assessed | Points |
+|:---|:---|---:|
+| Text cleaning | You justify tokenization, word removal and how you handle missing values. | 10 |
+| Lexicon and sentiment score | The lexicon fits the course. You explain the score by module, coverage and limitations. | 15 |
+| TF-IDF or word cloud | The visualization is legible and you interpret the vocabulary comparison correctly. | 15 |
+| Numerical variables | The three means are correct and you discuss differences across modules. | 15 |
+| Charts | Your two new charts are legible and clearly titled. One relates sentiment to a rating out of five. | 15 |
+| Interactivity | You adapt at least one filter. Charts and response counts reflect the selection. | 15 |
+| Customization and interpretation | The layout is easy to read. Your recommendation follows from the results and acknowledges their limitations. | 10 |
+| Access to the dashboard | The `README.md` instructions let the reader run the dashboard locally with the files in the private repository. | 5 |
+| **Total** | | **100** |
